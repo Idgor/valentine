@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💖 Моя Валентинка</title>
+  <style>
+    /* Подключение шрифта Exat */
+    @font-face {
+      font-family: "Exat";
+      src: url("./fonts/Exat-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Exat";
+      src: url("./fonts/Exat-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Exat", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden; /* Чтобы фото не создавали скролл, если вылезут */
+      position: relative;
+    }
+
+    /* Стили для разбросанных фото (Polaroid Style) */
+    .scattered-photo {
+      position: absolute;
+      border: 10px solid white; /* Белая рамка */
+      border-bottom: 25px solid white; /* Широкий низ как у полароида */
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2); /* Тень */
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Пружинистая анимация */
+      z-index: 0;
+      width: 180px; /* Чуть меньше для аккуратности */
+      height: auto;
+      object-fit: cover;
+      cursor: pointer;
+    }
+    
+    .scattered-photo:hover {
+      transform: scale(1.3) rotate(0deg) !important; /* Сильное увеличение и выравнивание */
+      z-index: 100; /* Всплывает поверх всего (даже карточки) */
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4); /* Большая тень при поднятии */
+    }
+
+
+    /* Позиции конкретных фото */
+    .photo-1 { top: 5%; left: 5%; transform: rotate(-15deg); }
+    .photo-2 { top: 10%; right: 10%; transform: rotate(10deg); }
+    .photo-3 { bottom: 10%; left: 10%; transform: rotate(8deg); }
+    .photo-4 { bottom: 5%; right: 5%; transform: rotate(-12deg); }
+    .photo-5 { top: 50%; left: -50px; transform: rotate(-25deg); } /* Сбоку */
+    .photo-6 { bottom: 28%; right: 5%; transform: rotate(15deg); }
+    .photo-7 { bottom: 68%; right: 55%; transform: rotate(-18deg); }
+    .photo-8 { bottom: 68%; right: 35%; transform: rotate(15deg); }
+
+    .container {
+      position: relative;
+      z-index: 1; /* Карточка лежит НАД фото */
+      text-align: center;
+      background: rgba(255, 255, 255, 0.98); /* Чуть менее прозрачная */
+      padding: 60px 40px;
+      border-radius: 24px;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+      width: min(920px, 94vw);
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      margin-bottom: 30px;
+      color: #333; /* Черный как в примере */
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    p {
+      font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+      margin-bottom: 40px;
+      color: #333;
+    }
+
+    /* Контейнер кнопок - фиксируем высоту, чтобы было место для беготни */
+    .buttons {
+      position: relative;
+      width: 100%;
+      height: 120px; /* Высота зоны кнопок */
+      display: flex;
+      justify-content: center;
+      align-items: center; /* Центрируем кнопки по вертикали изначально */
+      gap: 30px; /* Расстояние между кнопками */
+    }
+
+    button {
+      font-family: "Exat", system-ui, sans-serif;
+      font-size: 1.2rem;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 12px; /* Менее скругленные, как в примере IOS кнопок */
+      cursor: pointer;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    #yesBtn {
+      background: #e0245e; /* Цвет лайка Twitter/Insta */
+      color: white;
+      transition: transform 0.2s;
+    }
+    
+    #yesBtn:hover { transform: scale(1.05); }
+
+    #noBtn {
+      background: #f0f0f0; /* Светло-серый, как неактивная */
+      color: #555;
+      /* position: absolute; - УБРАЛИ из стилей по умолчанию, чтобы при загрузке стояла ровно */
+      transition: all 0.2s ease; /* Плавность для всего */
+    }
+
+    .message {
+      display: none;
+      animation: fadeIn 0.6s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+  <!-- Фотографии на фоне (замени src на свои фото) -->
+  <img src="photo1.jpeg" class="scattered-photo photo-1" alt="Мы 1">
+  <img src="photo2.jpeg" class="scattered-photo photo-2" alt="Мы 2">
+  <img src="photo3.jpeg" class="scattered-photo photo-3" alt="Мы 3">
+  <img src="photo4.jpeg" class="scattered-photo photo-4" alt="Мы 4">
+  <img src="photo5.jpeg" class="scattered-photo photo-5" alt="Мы 5">
+  <img src="photo6.jpeg" class="scattered-photo photo-6" alt="Мы 5">
+  <img src="photo7.jpeg" class="scattered-photo photo-7" alt="Мы 5">
+  <img src="photo8.jpeg" class="scattered-photo photo-8" alt="Мы 5">
+
+  <div class="container">
+    <div id="question">
+      <h1>Привет, Анечка 💕</h1> <!-- Замени на имя девушки -->
+      <!-- Текст с переносом строки <br> для красоты -->
+      <h2 style="font-size: clamp(2rem, 4vw, 2.0rem); margin-top: -10px;">
+        Если у тебя еще нет планов на этот вечер, предлагаю вместе поужинать или покататься на коньках
+        Ты согласна?
+      </h2>
+      
+      <div class="buttons">
+        <button id="yesBtn">Да</button>
+        <button id="noBtn">Нет</button>
+      </div>
+    </div>
+
+    <div id="successMessage" class="message">
+      <h1>Ура! 🥰</h1>
+      <p style="font-size: 3rem">Ты сделала меня самым счастливым!</p>
+      <p style="font-size: 2rem; color: #0a0a0a;">Напиши мне, когда ты свободна 🍷</p>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const question = document.getElementById('question');
+    const successMessage = document.getElementById('successMessage');
+    const buttonsContainer = document.querySelector('.buttons');
+
+    // Флаг, чтобы кнопка стала absolute только ПОСЛЕ первого наведения
+    let isRunning = false;
+
+    noBtn.addEventListener('mouseover', () => {
+      // Если это первое наведение - переключаем в absolute, чтобы начала бегать
+      if (!isRunning) {
+        noBtn.style.position = 'absolute';
+        isRunning = true;
+      }
+
+      const containerRect = buttonsContainer.getBoundingClientRect();
+      const btnWidth = noBtn.offsetWidth;
+      const btnHeight = noBtn.offsetHeight;
+      
+      const maxX = containerRect.width - btnWidth;
+      const maxY = containerRect.height - btnHeight;
+      
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+      
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+    });
+
+    yesBtn.addEventListener('click', () => {
+      question.style.display = 'none';
+      successMessage.style.display = 'block';
+      // Можно запустить салют тут
+    });
+  </script>
+</body>
+</html>
