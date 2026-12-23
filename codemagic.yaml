@@ -1,0 +1,81 @@
+workflows:
+  ios-native-quick-start:
+    name: iOS Native
+    max_build_duration: 120
+    instance_type: mac_mini_m1
+    integrations:
+      app_store_connect: monopolappsAPI
+
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.nuance.chat
+
+      vars:
+        BUNDLE_ID: "com.nuance.chat"
+        XCODE_PROJECT: "Parla.xcodeproj"
+        XCODE_SCHEME: "Parla"
+        APP_STORE_APPLE_ID: 6849791026
+
+      xcode: latest
+      cocoapods: default
+
+    scripts:
+      - name: Update Xcode project parser
+        script: |
+          gem install xcodeproj --no-document
+          xcode-project --version
+
+      - name: Set up provisioning profiles settings on Xcode project
+        script: |
+          xcode-project use-profiles --project "$CM_BUILD_DIR/$XCODE_PROJECT"
+
+      - name: Ensure Metal Toolchain is available
+        script: |
+          set -euo pipefail
+          xcode-select -p
+          xcodebuild -version
+          xcodebuild -downloadComponent MetalToolchain
+          xcrun -f metal
+          xcrun metal --version
+
+      - name: Increment build number
+        script: |
+          set -e
+          cd "$CM_BUILD_DIR"
+          xcrun agvtool new-marketing-version 1.1
+          LATEST_BUILD_NUMBER=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID")
+          agvtool new-version -all $(($LATEST_BUILD_NUMBER + 1))
+
+      - name: Trust SPM build plugins
+        script: |
+            defaults write com.apple.dt.Xcode IDESkipPackagePluginFingerprintValidatation -bool YES
+            defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+
+      - name: Build ipa for distribution
+        script: |
+          set -e
+          xcode-project build-ipa \
+            --project "$CM_BUILD_DIR/$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME" \
+            --archive-flags="-skipPackagePluginValidation"
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+
+    publishing:
+      email:
+        recipients:
+          - idgoratokin@gmail.com
+        notify:
+          success: true
+          failure: false
+
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        beta_groups:
+          - group name 1
+          - group name 2
+        submit_to_app_store: false
