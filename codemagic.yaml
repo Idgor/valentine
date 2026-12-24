@@ -9,12 +9,12 @@ workflows:
     environment:
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: com.trusttrackerapp
+        bundle_identifier: com.casebeaconapp
 
       vars:
-        BUNDLE_ID: "com.trusttrackerapp"
-        XCODE_PROJECT: "TrustTracker.xcodeproj"
-        XCODE_SCHEME: "TrustTracker"
+        BUNDLE_ID: "com.casebeaconapp"
+        XCODE_PROJECT: "CaseBeacon.xcodeproj"
+        XCODE_SCHEME: "CaseBeacon"
         APP_STORE_APPLE_ID: 6851074507
 
       xcode: latest
