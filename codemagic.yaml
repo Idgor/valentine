@@ -9,13 +9,13 @@ workflows:
     environment:
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: com.ledlightapp
+        bundle_identifier: com.duskscopeapp
 
       vars:
-        BUNDLE_ID: "com.ledlightapp"
-        XCODE_PROJECT: "ios/Runner.xcodeproj"
-        XCODE_SCHEME: "Runner"
-        APP_STORE_APPLE_ID: 6851075823
+        BUNDLE_ID: "com.duskscopeapp"
+        XCODE_PROJECT: "DuckScope.xcodeproj"
+        XCODE_SCHEME: "DuckScope"
+        APP_STORE_APPLE_ID: 6851075623
 
       xcode: latest
       cocoapods: default
