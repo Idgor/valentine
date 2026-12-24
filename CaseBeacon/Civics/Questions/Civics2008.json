@@ -1,0 +1,1496 @@
+{
+  "version": 2008,
+  "checkedOn": "2026-12-23",
+  "source": "https://www.uscis.gov/sites/default/files/document/questions-and-answers/100q.pdf",
+  "pdfSHA256": "a19050dcb6f64f97596c75089459de3a5ff8a84606924b26f149669ac7c4a379",
+  "questions": [
+    {
+      "id": 1,
+      "prompt": "What is the supreme law of the land?",
+      "answers": [
+        "the Constitution"
+      ],
+      "correct": "The Constitution",
+      "distractors": [
+        "The Declaration of Independence",
+        "The Articles of Confederation",
+        "The Pledge of Allegiance"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "What does the Constitution do?",
+      "answers": [
+        "sets up the government",
+        "defines the government",
+        "protects basic rights of Americans"
+      ],
+      "correct": "Sets up the government",
+      "distractors": [
+        "Sets state speed limits",
+        "Names each governor",
+        "Chooses the national anthem"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The idea of self-government is in the first three words of the Constitution. What are these words?",
+      "answers": [
+        "We the People"
+      ],
+      "correct": "We the People",
+      "distractors": [
+        "Life and Liberty",
+        "In God We",
+        "United We Stand"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "What is an amendment?",
+      "answers": [
+        "a change (to the Constitution)",
+        "an addition (to the Constitution)"
+      ],
+      "correct": "A change to the Constitution",
+      "distractors": [
+        "A court hearing",
+        "A presidential election",
+        "A governor's term"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "What do we call the first ten amendments to the Constitution?",
+      "answers": [
+        "the Bill of Rights"
+      ],
+      "correct": "The Bill of Rights",
+      "distractors": [
+        "The Federalist Papers",
+        "The Articles of Confederation",
+        "The Declaration of Independence"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "What is one right or freedom from the First Amendment?",
+      "answers": [
+        "speech",
+        "religion",
+        "assembly",
+        "press",
+        "petition the government"
+      ],
+      "correct": "Speech",
+      "distractors": [
+        "The right to a jury trial",
+        "The right to bear arms",
+        "The right to remain silent"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "How many amendments does the Constitution have?",
+      "answers": [
+        "twenty-seven (27)"
+      ],
+      "correct": "27",
+      "distractors": [
+        "10",
+        "13",
+        "33"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "What did the Declaration of Independence do?",
+      "answers": [
+        "announced our independence (from Great Britain)",
+        "declared our independence (from Great Britain)",
+        "said that the United States is free (from Great Britain)"
+      ],
+      "correct": "Announced our independence from Great Britain",
+      "distractors": [
+        "Set up the Supreme Court",
+        "Ended the Civil War",
+        "Admitted the first 50 states"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "What are two rights in the Declaration of Independence?",
+      "answers": [
+        "life",
+        "liberty",
+        "pursuit of happiness"
+      ],
+      "correct": "Life and liberty",
+      "distractors": [
+        "Jury trials and voting",
+        "Public housing and schooling",
+        "Travel and retirement"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "What is freedom of religion?",
+      "answers": [
+        "You can practice any religion, or not practice a religion."
+      ],
+      "correct": "You can practice any religion, or not practice a religion.",
+      "distractors": [
+        "Congress chooses a religion for everyone.",
+        "Each state requires a religion.",
+        "Only citizens can practice a religion."
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "What is the economic system in the United States?",
+      "answers": [
+        "capitalist economy",
+        "market economy"
+      ],
+      "correct": "Capitalist economy",
+      "distractors": [
+        "A command economy",
+        "A centrally planned economy",
+        "A barter economy"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "What is the “rule of law”?",
+      "answers": [
+        "Everyone must follow the law.",
+        "Leaders must obey the law.",
+        "Government must obey the law.",
+        "No one is above the law."
+      ],
+      "correct": "Everyone must follow the law.",
+      "distractors": [
+        "Only judges must follow the law.",
+        "The president is above the law.",
+        "Congress can ignore the Constitution."
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Name one branch or part of the government.",
+      "answers": [
+        "Congress",
+        "legislative",
+        "President",
+        "executive",
+        "the courts",
+        "judicial"
+      ],
+      "correct": "Congress",
+      "distractors": [
+        "A political party",
+        "A labor union",
+        "A newspaper"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "What stops one branch of government from becoming too powerful?",
+      "answers": [
+        "checks and balances",
+        "separation of powers"
+      ],
+      "correct": "Checks and balances",
+      "distractors": [
+        "The national census",
+        "The Pledge of Allegiance",
+        "The national anthem"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Who is in charge of the executive branch?",
+      "answers": [
+        "the President"
+      ],
+      "correct": "The President",
+      "distractors": [
+        "The Vice President",
+        "The Attorney General",
+        "The White House chief of staff"
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Who makes federal laws?",
+      "answers": [
+        "Congress",
+        "Senate and House (of Representatives)",
+        "(U.S. or national) legislature"
+      ],
+      "correct": "Congress",
+      "distractors": [
+        "State governors",
+        "The Supreme Court",
+        "The Cabinet"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "What are the two parts of the U.S. Congress?",
+      "answers": [
+        "the Senate and House (of Representatives)"
+      ],
+      "correct": "The Senate and House of Representatives",
+      "distractors": [
+        "The Senate and the Cabinet",
+        "The House and the Supreme Court",
+        "The Cabinet and the Supreme Court"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "How many U.S. Senators are there?",
+      "answers": [
+        "one hundred (100)"
+      ],
+      "correct": "100",
+      "distractors": [
+        "52",
+        "96",
+        "102"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "We elect a U.S. Senator for how many years?",
+      "answers": [
+        "six (6)"
+      ],
+      "correct": "6",
+      "distractors": [
+        "2",
+        "4",
+        "8"
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "Who is one of your state’s U.S. Senators now?",
+      "answers": [
+        "Answers will vary. [District of Columbia residents and residents of U.S. territories should answer that D.C. (or the territory where the applicant lives) has no U.S. Senators.]"
+      ],
+      "check": "senator",
+      "correct": "The U.S. Senate directory",
+      "distractors": [
+        "The U.S. House district map",
+        "The list of state governors",
+        "The Supreme Court roster"
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "The House of Representatives has how many voting members?",
+      "answers": [
+        "four hundred thirty-five (435)"
+      ],
+      "correct": "435",
+      "distractors": [
+        "100",
+        "270",
+        "538"
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "We elect a U.S. Representative for how many years?",
+      "answers": [
+        "two (2)"
+      ],
+      "correct": "2",
+      "distractors": [
+        "4",
+        "6",
+        "8"
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "Name your U.S. Representative.",
+      "answers": [
+        "Answers will vary. [Residents of territories with nonvoting Delegates or Resident Commissioners may provide the name of that Delegate or Commissioner. Also acceptable is any statement that the territory has no (voting) Representatives in Congress.]"
+      ],
+      "check": "representative",
+      "correct": "The U.S. House district lookup",
+      "distractors": [
+        "The list of U.S. senators",
+        "The state supreme court directory",
+        "The White House Cabinet list"
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "Who does a U.S. Senator represent?",
+      "answers": [
+        "all people of the state"
+      ],
+      "correct": "All people of the state",
+      "distractors": [
+        "Only registered voters",
+        "Only the state's capital city",
+        "A single congressional district"
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "Why do some states have more Representatives than other states?",
+      "answers": [
+        "(because of) the state’s population",
+        "(because) they have more people",
+        "(because) some states have more people"
+      ],
+      "correct": "Because they have more people",
+      "distractors": [
+        "The area of the state",
+        "The age of the state",
+        "The number of counties"
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "We elect a President for how many years?",
+      "answers": [
+        "four (4)"
+      ],
+      "correct": "4",
+      "distractors": [
+        "2",
+        "6",
+        "8"
+      ]
+    },
+    {
+      "id": 27,
+      "prompt": "In what month do we vote for President?",
+      "answers": [
+        "November"
+      ],
+      "correct": "November",
+      "distractors": [
+        "February",
+        "June",
+        "September"
+      ]
+    },
+    {
+      "id": 28,
+      "prompt": "What is the name of the President of the United States now?",
+      "answers": [
+        "Visit uscis.gov/citizenship/testupdates for the name of the President of the United States."
+      ],
+      "check": "updates",
+      "correct": "Donald J. Trump",
+      "distractors": [
+        "George W. Bush",
+        "Barack Obama",
+        "Joe Biden"
+      ]
+    },
+    {
+      "id": 29,
+      "prompt": "What is the name of the Vice President of the United States now?",
+      "answers": [
+        "Visit uscis.gov/citizenship/testupdates for the name of the Vice President of the United States."
+      ],
+      "check": "updates",
+      "correct": "JD Vance",
+      "distractors": [
+        "Mike Pence",
+        "Kamala Harris",
+        "Al Gore"
+      ]
+    },
+    {
+      "id": 30,
+      "prompt": "If the President can no longer serve, who becomes President?",
+      "answers": [
+        "the Vice President"
+      ],
+      "correct": "The Vice President",
+      "distractors": [
+        "The Senate majority leader",
+        "The Secretary of Defense",
+        "The Attorney General"
+      ]
+    },
+    {
+      "id": 31,
+      "prompt": "If both the President and the Vice President can no longer serve, who becomes President?",
+      "answers": [
+        "the Speaker of the House"
+      ],
+      "correct": "The Speaker of the House",
+      "distractors": [
+        "The Secretary of State",
+        "The Attorney General",
+        "The Chief Justice"
+      ]
+    },
+    {
+      "id": 32,
+      "prompt": "Who is the Commander in Chief of the military?",
+      "answers": [
+        "the President"
+      ],
+      "correct": "The President",
+      "distractors": [
+        "The Vice President",
+        "The Secretary of Defense",
+        "The Speaker of the House"
+      ]
+    },
+    {
+      "id": 33,
+      "prompt": "Who signs bills to become laws?",
+      "answers": [
+        "the President"
+      ],
+      "correct": "The President",
+      "distractors": [
+        "The Chief Justice",
+        "The Senate majority leader",
+        "The Secretary of State"
+      ]
+    },
+    {
+      "id": 34,
+      "prompt": "Who vetoes bills?",
+      "answers": [
+        "the President"
+      ],
+      "correct": "The President",
+      "distractors": [
+        "The Vice President",
+        "The Chief Justice",
+        "The Attorney General"
+      ]
+    },
+    {
+      "id": 35,
+      "prompt": "What does the President’s Cabinet do?",
+      "answers": [
+        "advises the President"
+      ],
+      "correct": "Advises the President",
+      "distractors": [
+        "Appoints the President",
+        "Elects the Speaker",
+        "Decides Supreme Court cases"
+      ]
+    },
+    {
+      "id": 36,
+      "prompt": "What are two Cabinet-level positions?",
+      "answers": [
+        "Secretary of Agriculture",
+        "Secretary of Commerce",
+        "Secretary of Defense",
+        "Secretary of Education",
+        "Secretary of Energy",
+        "Secretary of Health and Human Services",
+        "Secretary of Homeland Security",
+        "Secretary of Housing and Urban Development",
+        "Secretary of the Interior",
+        "Secretary of Labor",
+        "Secretary of State",
+        "Secretary of Transportation",
+        "Secretary of the Treasury",
+        "Secretary of Veterans Affairs",
+        "Attorney General",
+        "Vice President"
+      ],
+      "correct": "Secretary of Agriculture and Secretary of Commerce",
+      "distractors": [
+        "A senator and a governor",
+        "The Chief Justice and the Speaker",
+        "A mayor and a judge"
+      ]
+    },
+    {
+      "id": 37,
+      "prompt": "What does the judicial branch do?",
+      "answers": [
+        "reviews laws",
+        "explains laws",
+        "resolves disputes (disagreements)",
+        "decides if a law goes against the Constitution"
+      ],
+      "correct": "Reviews laws",
+      "distractors": [
+        "Declares war",
+        "Elects members of Congress",
+        "Commands the military"
+      ]
+    },
+    {
+      "id": 38,
+      "prompt": "What is the highest court in the United States?",
+      "answers": [
+        "the Supreme Court"
+      ],
+      "correct": "The Supreme Court",
+      "distractors": [
+        "The U.S. Tax Court",
+        "A federal district court",
+        "A federal court of appeals"
+      ]
+    },
+    {
+      "id": 39,
+      "prompt": "How many justices are on the Supreme Court?",
+      "answers": [
+        "Visit uscis.gov/citizenship/testupdates for the number of justices on the Supreme Court."
+      ],
+      "check": "updates",
+      "correct": "9",
+      "distractors": [
+        "5",
+        "7",
+        "12"
+      ]
+    },
+    {
+      "id": 40,
+      "prompt": "Who is the Chief Justice of the United States now?",
+      "answers": [
+        "Visit uscis.gov/citizenship/testupdates for the name of the Chief Justice of the United States."
+      ],
+      "check": "updates",
+      "correct": "John Roberts",
+      "distractors": [
+        "Sonia Sotomayor",
+        "Clarence Thomas",
+        "Elena Kagan"
+      ]
+    },
+    {
+      "id": 41,
+      "prompt": "Under our Constitution, some powers belong to the federal government. What is one power of the federal government?",
+      "answers": [
+        "to print money",
+        "to declare war",
+        "to create an army",
+        "to make treaties"
+      ],
+      "correct": "To print money",
+      "distractors": [
+        "Issue state driver's licenses",
+        "Set state school calendars",
+        "Approve local zoning maps"
+      ]
+    },
+    {
+      "id": 42,
+      "prompt": "Under our Constitution, some powers belong to the states. What is one power of the states?",
+      "answers": [
+        "provide schooling and education",
+        "provide protection (police)",
+        "provide safety (fire departments)",
+        "give a driver’s license",
+        "approve zoning and land use"
+      ],
+      "correct": "Provide schooling and education",
+      "distractors": [
+        "Declare war",
+        "Print U.S. currency",
+        "Make treaties with foreign countries"
+      ]
+    },
+    {
+      "id": 43,
+      "prompt": "Who is the Governor of your state now?",
+      "answers": [
+        "Answers will vary. [District of Columbia residents should answer that D.C. does not have a Governor.]"
+      ],
+      "check": "governor",
+      "correct": "Your state government website",
+      "distractors": [
+        "The U.S. Senate directory",
+        "The Supreme Court roster",
+        "The list of Cabinet members"
+      ]
+    },
+    {
+      "id": 44,
+      "prompt": "What is the capital of your state?",
+      "answers": [
+        "Answers will vary. [District of Columbia residents should answer that D.C. is not a state and does not have a capital. Residents of U.S. territories should name the capital of the territory.]"
+      ],
+      "check": "capital",
+      "correct": "Your state or territory government website",
+      "distractors": [
+        "The list of U.S. territories in Congress",
+        "The Cabinet directory",
+        "The list of Supreme Court justices"
+      ]
+    },
+    {
+      "id": 45,
+      "prompt": "What are the two major political parties in the United States?",
+      "answers": [
+        "Democratic and Republican"
+      ],
+      "correct": "Democratic and Republican",
+      "distractors": [
+        "Green and Libertarian",
+        "Whig and Federalist",
+        "Democratic and Green"
+      ]
+    },
+    {
+      "id": 46,
+      "prompt": "What is the political party of the President now?",
+      "answers": [
+        "Visit uscis.gov/citizenship/testupdates for the political party of the President."
+      ],
+      "check": "updates",
+      "correct": "Republican",
+      "distractors": [
+        "Democratic",
+        "Green",
+        "Libertarian"
+      ]
+    },
+    {
+      "id": 47,
+      "prompt": "What is the name of the Speaker of the House of Representatives now?",
+      "answers": [
+        "Visit uscis.gov/citizenship/testupdates for the name of the Speaker of the House of Representatives."
+      ],
+      "check": "updates",
+      "correct": "Mike Johnson",
+      "distractors": [
+        "Nancy Pelosi",
+        "Kevin McCarthy",
+        "Paul Ryan"
+      ]
+    },
+    {
+      "id": 48,
+      "prompt": "There are four amendments to the Constitution about who can vote. Describe one of them.",
+      "answers": [
+        "Citizens eighteen (18) and older (can vote).",
+        "You don’t have to pay (a poll tax) to vote.",
+        "Any citizen can vote. (Women and men can vote.)",
+        "A male citizen of any race (can vote)."
+      ],
+      "correct": "Citizens 18 and older can vote.",
+      "distractors": [
+        "Only landowners can vote.",
+        "Citizens must pay a poll tax to vote.",
+        "Only men can vote."
+      ]
+    },
+    {
+      "id": 49,
+      "prompt": "What is one responsibility that is only for United States citizens?",
+      "answers": [
+        "serve on a jury",
+        "vote in a federal election"
+      ],
+      "correct": "Serve on a jury",
+      "distractors": [
+        "Pay sales tax",
+        "Obey traffic laws",
+        "Register a car"
+      ]
+    },
+    {
+      "id": 50,
+      "prompt": "Name one right only for United States citizens.",
+      "answers": [
+        "vote in a federal election",
+        "run for federal office"
+      ],
+      "correct": "Vote in a federal election",
+      "distractors": [
+        "Practice a religion",
+        "Speak freely",
+        "Petition the government"
+      ]
+    },
+    {
+      "id": 51,
+      "prompt": "What are two rights of everyone living in the United States?",
+      "answers": [
+        "freedom of expression",
+        "freedom of speech",
+        "freedom of assembly",
+        "freedom to petition the government",
+        "freedom of religion",
+        "the right to bear arms"
+      ],
+      "correct": "Freedom of speech and freedom of assembly",
+      "distractors": [
+        "Run for president and vote in federal elections",
+        "Become a senator and serve on a federal jury",
+        "Vote for president and serve in the U.S. House"
+      ]
+    },
+    {
+      "id": 52,
+      "prompt": "What do we show loyalty to when we say the Pledge of Allegiance?",
+      "answers": [
+        "the United States",
+        "the flag"
+      ],
+      "correct": "The United States",
+      "distractors": [
+        "A political party",
+        "A state governor",
+        "The British Crown"
+      ]
+    },
+    {
+      "id": 53,
+      "prompt": "What is one promise you make when you become a United States citizen?",
+      "answers": [
+        "give up loyalty to other countries",
+        "defend the Constitution and laws of the United States",
+        "obey the laws of the United States",
+        "serve in the U.S. military (if needed)",
+        "serve (do important work for) the nation (if needed)",
+        "be loyal to the United States"
+      ],
+      "correct": "Obey the laws of the United States",
+      "distractors": [
+        "Join a political party",
+        "Run for office",
+        "Vote in every election"
+      ]
+    },
+    {
+      "id": 54,
+      "prompt": "How old do citizens have to be to vote for President?",
+      "answers": [
+        "eighteen (18) and older"
+      ],
+      "correct": "18 and older",
+      "distractors": [
+        "16 and older",
+        "21 and older",
+        "25 and older"
+      ]
+    },
+    {
+      "id": 55,
+      "prompt": "What are two ways that Americans can participate in their democracy?",
+      "answers": [
+        "vote",
+        "join a political party",
+        "help with a campaign",
+        "join a civic group",
+        "join a community group",
+        "give an elected official your opinion on an issue",
+        "call Senators and Representatives",
+        "publicly support or oppose an issue or policy",
+        "run for office",
+        "write to a newspaper"
+      ],
+      "correct": "Vote and join a political party",
+      "distractors": [
+        "Open a bank account and buy groceries",
+        "Renew a driver's license and buy a car",
+        "Pay rent and receive mail"
+      ]
+    },
+    {
+      "id": 56,
+      "prompt": "When is the last day you can send in federal income tax forms?",
+      "answers": [
+        "April 15"
+      ],
+      "check": "tax",
+      "correct": "April 15",
+      "distractors": [
+        "March 1",
+        "June 30",
+        "December 31"
+      ]
+    },
+    {
+      "id": 57,
+      "prompt": "When must all men register for the Selective Service?",
+      "answers": [
+        "at age eighteen (18)",
+        "between eighteen (18) and twenty-six (26)"
+      ],
+      "correct": "At age 18",
+      "distractors": [
+        "At age 16",
+        "At age 30",
+        "At retirement"
+      ]
+    },
+    {
+      "id": 58,
+      "prompt": "What is one reason colonists came to America?",
+      "answers": [
+        "freedom",
+        "political liberty",
+        "religious freedom",
+        "economic opportunity",
+        "practice their religion",
+        "escape persecution"
+      ],
+      "correct": "Freedom",
+      "distractors": [
+        "To join the United Nations",
+        "To fight in the Civil War",
+        "To buy land in the Louisiana Purchase"
+      ]
+    },
+    {
+      "id": 59,
+      "prompt": "Who lived in America before the Europeans arrived?",
+      "answers": [
+        "American Indians",
+        "Native Americans"
+      ],
+      "correct": "American Indians",
+      "distractors": [
+        "English colonists",
+        "Spanish settlers",
+        "French explorers"
+      ]
+    },
+    {
+      "id": 60,
+      "prompt": "What group of people was taken to America and sold as slaves?",
+      "answers": [
+        "Africans",
+        "people from Africa"
+      ],
+      "correct": "Africans",
+      "distractors": [
+        "British soldiers",
+        "French government officials",
+        "Spanish colonial governors"
+      ]
+    },
+    {
+      "id": 61,
+      "prompt": "Why did the colonists fight the British?",
+      "answers": [
+        "because of high taxes (taxation without representation)",
+        "because the British army stayed in their houses (boarding, quartering)",
+        "because they didn’t have self-government"
+      ],
+      "correct": "Because of high taxes",
+      "distractors": [
+        "To stop the Louisiana Purchase",
+        "To ratify the 19th Amendment",
+        "To oppose the Monroe Doctrine"
+      ]
+    },
+    {
+      "id": 62,
+      "prompt": "Who wrote the Declaration of Independence?",
+      "answers": [
+        "(Thomas) Jefferson"
+      ],
+      "correct": "Thomas Jefferson",
+      "distractors": [
+        "George Washington",
+        "James Madison",
+        "Alexander Hamilton"
+      ]
+    },
+    {
+      "id": 63,
+      "prompt": "When was the Declaration of Independence adopted?",
+      "answers": [
+        "July 4, 1776"
+      ],
+      "correct": "July 4, 1776",
+      "distractors": [
+        "September 17, 1787",
+        "July 4, 1812",
+        "January 1, 1863"
+      ]
+    },
+    {
+      "id": 64,
+      "prompt": "There were 13 original states. Name three.",
+      "answers": [
+        "New Hampshire",
+        "Massachusetts",
+        "Rhode Island",
+        "Connecticut",
+        "New York",
+        "New Jersey",
+        "Pennsylvania",
+        "Delaware",
+        "Maryland",
+        "Virginia",
+        "North Carolina",
+        "South Carolina",
+        "Georgia"
+      ],
+      "correct": "New York, Virginia, and Georgia",
+      "distractors": [
+        "Ohio, Michigan and Indiana",
+        "Texas, Florida and California",
+        "Alaska, Hawaii and Oregon"
+      ]
+    },
+    {
+      "id": 65,
+      "prompt": "What happened at the Constitutional Convention?",
+      "answers": [
+        "The Constitution was written.",
+        "The Founding Fathers wrote the Constitution."
+      ],
+      "correct": "The Constitution was written.",
+      "distractors": [
+        "The colonies declared independence.",
+        "Congress purchased Louisiana.",
+        "The Civil War ended."
+      ]
+    },
+    {
+      "id": 66,
+      "prompt": "When was the Constitution written?",
+      "answers": [
+        "1787"
+      ],
+      "correct": "1787",
+      "distractors": [
+        "1776",
+        "1812",
+        "1865"
+      ]
+    },
+    {
+      "id": 67,
+      "prompt": "The Federalist Papers supported the passage of the U.S. Constitution. Name one of the writers.",
+      "answers": [
+        "(James) Madison",
+        "(Alexander) Hamilton",
+        "(John) Jay",
+        "Publius"
+      ],
+      "correct": "James Madison",
+      "distractors": [
+        "George Washington",
+        "Benjamin Franklin",
+        "Thomas Jefferson"
+      ]
+    },
+    {
+      "id": 68,
+      "prompt": "What is one thing Benjamin Franklin is famous for?",
+      "answers": [
+        "U.S. diplomat",
+        "oldest member of the Constitutional Convention",
+        "first Postmaster General of the United States",
+        "writer of “Poor Richard’s Almanac”",
+        "started the first free libraries"
+      ],
+      "correct": "U.S. diplomat",
+      "distractors": [
+        "First president of the United States",
+        "First Chief Justice",
+        "First Secretary of the Treasury"
+      ]
+    },
+    {
+      "id": 69,
+      "prompt": "Who is the “Father of Our Country”?",
+      "answers": [
+        "(George) Washington"
+      ],
+      "correct": "George Washington",
+      "distractors": [
+        "John Adams",
+        "Thomas Jefferson",
+        "James Madison"
+      ]
+    },
+    {
+      "id": 70,
+      "prompt": "Who was the first President?",
+      "answers": [
+        "(George) Washington"
+      ],
+      "correct": "George Washington",
+      "distractors": [
+        "James Madison",
+        "James Monroe",
+        "John Quincy Adams"
+      ]
+    },
+    {
+      "id": 71,
+      "prompt": "What territory did the United States buy from France in 1803?",
+      "answers": [
+        "the Louisiana Territory",
+        "Louisiana"
+      ],
+      "correct": "The Louisiana Territory",
+      "distractors": [
+        "The Oregon Territory",
+        "The New Mexico Territory",
+        "The Utah Territory"
+      ]
+    },
+    {
+      "id": 72,
+      "prompt": "Name one war fought by the United States in the 1800s.",
+      "answers": [
+        "War of 1812",
+        "Mexican-American War",
+        "Civil War",
+        "Spanish-American War"
+      ],
+      "correct": "War of 1812",
+      "distractors": [
+        "The Korean War",
+        "World War I",
+        "The American Revolution"
+      ]
+    },
+    {
+      "id": 73,
+      "prompt": "Name the U.S. war between the North and the South.",
+      "answers": [
+        "the Civil War",
+        "the War between the States"
+      ],
+      "correct": "The Civil War",
+      "distractors": [
+        "The War of 1812",
+        "The American Revolution",
+        "The Spanish-American War"
+      ]
+    },
+    {
+      "id": 74,
+      "prompt": "Name one problem that led to the Civil War.",
+      "answers": [
+        "slavery",
+        "economic reasons",
+        "states’ rights"
+      ],
+      "correct": "Slavery",
+      "distractors": [
+        "The Boston Tea Party",
+        "The attack on Pearl Harbor",
+        "The Cuban Missile Crisis"
+      ]
+    },
+    {
+      "id": 75,
+      "prompt": "What was one important thing that Abraham Lincoln did?",
+      "answers": [
+        "freed the slaves (Emancipation Proclamation)",
+        "saved (or preserved) the Union",
+        "led the United States during the Civil War"
+      ],
+      "correct": "Led the United States during the Civil War",
+      "distractors": [
+        "Wrote the Declaration of Independence",
+        "Bought Louisiana from France",
+        "Led the country during World War I"
+      ]
+    },
+    {
+      "id": 76,
+      "prompt": "What did the Emancipation Proclamation do?",
+      "answers": [
+        "freed the slaves",
+        "freed slaves in the Confederacy",
+        "freed slaves in the Confederate states",
+        "freed slaves in most Southern states"
+      ],
+      "correct": "Freed slaves in the Confederacy",
+      "distractors": [
+        "Created Congress",
+        "Gave women the right to vote",
+        "Ended the Revolutionary War"
+      ]
+    },
+    {
+      "id": 77,
+      "prompt": "What did Susan B. Anthony do?",
+      "answers": [
+        "fought for women’s rights",
+        "fought for civil rights"
+      ],
+      "correct": "Fought for women’s rights",
+      "distractors": [
+        "Wrote the national anthem",
+        "Signed the Declaration of Independence",
+        "Became the first woman in Congress"
+      ]
+    },
+    {
+      "id": 78,
+      "prompt": "Name one war fought by the United States in the 1900s.",
+      "answers": [
+        "World War I",
+        "World War II",
+        "Korean War",
+        "Vietnam War",
+        "(Persian) Gulf War"
+      ],
+      "correct": "World War I",
+      "distractors": [
+        "The War of 1812",
+        "The Civil War",
+        "The Mexican-American War"
+      ]
+    },
+    {
+      "id": 79,
+      "prompt": "Who was President during World War I?",
+      "answers": [
+        "(Woodrow) Wilson"
+      ],
+      "correct": "Woodrow Wilson",
+      "distractors": [
+        "Theodore Roosevelt",
+        "Abraham Lincoln",
+        "Dwight Eisenhower"
+      ]
+    },
+    {
+      "id": 80,
+      "prompt": "Who was President during the Great Depression and World War II?",
+      "answers": [
+        "(Franklin) Roosevelt"
+      ],
+      "correct": "Franklin Roosevelt",
+      "distractors": [
+        "Herbert Hoover",
+        "Woodrow Wilson",
+        "John F. Kennedy"
+      ]
+    },
+    {
+      "id": 81,
+      "prompt": "Who did the United States fight in World War II?",
+      "answers": [
+        "Japan, Germany, and Italy"
+      ],
+      "correct": "Japan, Germany, and Italy",
+      "distractors": [
+        "France, Britain and Canada",
+        "Mexico, Spain and Portugal",
+        "Canada, Australia and New Zealand"
+      ]
+    },
+    {
+      "id": 82,
+      "prompt": "Before he was President, Eisenhower was a general. What war was he in?",
+      "answers": [
+        "World War II"
+      ],
+      "correct": "World War II",
+      "distractors": [
+        "The Civil War",
+        "The War of 1812",
+        "The Spanish-American War"
+      ]
+    },
+    {
+      "id": 83,
+      "prompt": "During the Cold War, what was the main concern of the United States?",
+      "answers": [
+        "Communism"
+      ],
+      "correct": "Communism",
+      "distractors": [
+        "British rule of the colonies",
+        "The expansion of the Roman Empire",
+        "The French and Indian War"
+      ]
+    },
+    {
+      "id": 84,
+      "prompt": "What movement tried to end racial discrimination?",
+      "answers": [
+        "civil rights (movement)"
+      ],
+      "correct": "Civil rights movement",
+      "distractors": [
+        "The temperance movement",
+        "The prohibition movement",
+        "The conservation movement"
+      ]
+    },
+    {
+      "id": 85,
+      "prompt": "What did Martin Luther King, Jr. do?",
+      "answers": [
+        "fought for civil rights",
+        "worked for equality for all Americans"
+      ],
+      "correct": "Fought for civil rights",
+      "distractors": [
+        "Wrote the Constitution",
+        "Issued the Emancipation Proclamation",
+        "Served as Chief Justice"
+      ]
+    },
+    {
+      "id": 86,
+      "prompt": "What major event happened on September 11, 2001, in the United States?",
+      "answers": [
+        "Terrorists attacked the United States."
+      ],
+      "correct": "Terrorists attacked the United States.",
+      "distractors": [
+        "Japan attacked Pearl Harbor.",
+        "The stock market crashed and the Great Depression began.",
+        "The United States declared independence."
+      ]
+    },
+    {
+      "id": 87,
+      "prompt": "Name one American Indian tribe in the United States.",
+      "answers": [
+        "Cherokee",
+        "Navajo",
+        "Sioux",
+        "Chippewa",
+        "Choctaw",
+        "Pueblo",
+        "Apache",
+        "Iroquois",
+        "Creek",
+        "Blackfeet",
+        "Seminole",
+        "Cheyenne",
+        "Arawak",
+        "Shawnee",
+        "Mohegan",
+        "Huron",
+        "Oneida",
+        "Lakota",
+        "Crow",
+        "Teton",
+        "Hopi",
+        "Inuit"
+      ],
+      "correct": "Cherokee",
+      "distractors": [
+        "The Māori",
+        "The Sámi",
+        "The Zulu"
+      ]
+    },
+    {
+      "id": 88,
+      "prompt": "Name one of the two longest rivers in the United States.",
+      "answers": [
+        "Missouri (River)",
+        "Mississippi (River)"
+      ],
+      "correct": "Missouri River",
+      "distractors": [
+        "The Hudson River",
+        "The Potomac River",
+        "The Delaware River"
+      ]
+    },
+    {
+      "id": 89,
+      "prompt": "What ocean is on the West Coast of the United States?",
+      "answers": [
+        "Pacific (Ocean)"
+      ],
+      "correct": "Pacific Ocean",
+      "distractors": [
+        "The Atlantic Ocean",
+        "The Indian Ocean",
+        "The Southern Ocean"
+      ]
+    },
+    {
+      "id": 90,
+      "prompt": "What ocean is on the East Coast of the United States?",
+      "answers": [
+        "Atlantic (Ocean)"
+      ],
+      "correct": "Atlantic Ocean",
+      "distractors": [
+        "The Pacific Ocean",
+        "The Indian Ocean",
+        "The Southern Ocean"
+      ]
+    },
+    {
+      "id": 91,
+      "prompt": "Name one U.S. territory.",
+      "answers": [
+        "Puerto Rico",
+        "U.S. Virgin Islands",
+        "American Samoa",
+        "Northern Mariana Islands",
+        "Guam"
+      ],
+      "correct": "Puerto Rico",
+      "distractors": [
+        "Hawaii",
+        "Alaska",
+        "Cuba"
+      ]
+    },
+    {
+      "id": 92,
+      "prompt": "Name one state that borders Canada.",
+      "answers": [
+        "Maine",
+        "New Hampshire",
+        "Vermont",
+        "New York",
+        "Pennsylvania",
+        "Ohio",
+        "Michigan",
+        "Minnesota",
+        "North Dakota",
+        "Montana",
+        "Idaho",
+        "Washington",
+        "Alaska"
+      ],
+      "correct": "Maine",
+      "distractors": [
+        "Texas",
+        "Florida",
+        "Arizona"
+      ]
+    },
+    {
+      "id": 93,
+      "prompt": "Name one state that borders Mexico.",
+      "answers": [
+        "California",
+        "Arizona",
+        "New Mexico",
+        "Texas"
+      ],
+      "correct": "California",
+      "distractors": [
+        "Nevada",
+        "Colorado",
+        "Utah"
+      ]
+    },
+    {
+      "id": 94,
+      "prompt": "What is the capital of the United States?",
+      "answers": [
+        "Washington, D.C."
+      ],
+      "correct": "Washington, D.C.",
+      "distractors": [
+        "New York City",
+        "Philadelphia",
+        "Boston"
+      ]
+    },
+    {
+      "id": 95,
+      "prompt": "Where is the Statue of Liberty?",
+      "answers": [
+        "New York (Harbor)",
+        "Liberty Island [Also acceptable are New Jersey, near New York City, and on the Hudson (River).]"
+      ],
+      "correct": "Liberty Island",
+      "distractors": [
+        "Boston Harbor",
+        "San Francisco Bay",
+        "Chesapeake Bay"
+      ]
+    },
+    {
+      "id": 96,
+      "prompt": "Why does the flag have 13 stripes?",
+      "answers": [
+        "because there were 13 original colonies",
+        "because the stripes represent the original colonies"
+      ],
+      "correct": "Because there were 13 original colonies",
+      "distractors": [
+        "One for each president",
+        "One for each amendment",
+        "One for each territory"
+      ]
+    },
+    {
+      "id": 97,
+      "prompt": "Why does the flag have 50 stars?",
+      "answers": [
+        "because there is one star for each state",
+        "because each star represents a state",
+        "because there are 50 states"
+      ],
+      "correct": "Because there is one star for each state",
+      "distractors": [
+        "One for each senator",
+        "One for each original colony",
+        "One for each president"
+      ]
+    },
+    {
+      "id": 98,
+      "prompt": "What is the name of the national anthem?",
+      "answers": [
+        "The Star-Spangled Banner"
+      ],
+      "correct": "The Star-Spangled Banner",
+      "distractors": [
+        "Yankee Doodle",
+        "The Stars and Stripes Forever",
+        "This Land Is Your Land"
+      ]
+    },
+    {
+      "id": 99,
+      "prompt": "When do we celebrate Independence Day?",
+      "answers": [
+        "July 4"
+      ],
+      "correct": "July 4",
+      "distractors": [
+        "June 14",
+        "May 1",
+        "November 11"
+      ]
+    },
+    {
+      "id": 100,
+      "prompt": "Name two national U.S. holidays.",
+      "answers": [
+        "New Year’s Day",
+        "Martin Luther King, Jr. Day",
+        "Presidents’ Day",
+        "Memorial Day",
+        "Independence Day",
+        "Labor Day",
+        "Columbus Day",
+        "Veterans Day",
+        "Thanksgiving",
+        "Christmas"
+      ],
+      "correct": "Independence Day and Thanksgiving",
+      "distractors": [
+        "Halloween and Valentine's Day",
+        "Earth Day and Groundhog Day",
+        "April Fools' Day and Arbor Day"
+      ]
+    }
+  ]
+}

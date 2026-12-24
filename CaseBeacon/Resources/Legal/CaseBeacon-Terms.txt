@@ -1,0 +1,39 @@
+CaseBeacon: Tracker for USCIS | Terms of Use
+
+Effective December 23, 2026
+
+Using the app
+These terms govern your use of this app and its services. The publisher identified on the App Store provides the app. By using it, you agree to these terms. If you do not agree, do not use the app. You must be legally able to accept these terms or have permission from a parent or guardian where required.
+
+Independent service
+This app is not affiliated with or endorsed by U.S. Citizenship and Immigration Services (USCIS), U.S. Customs and Border Protection (CBP), the U.S. Department of State or any other government agency. The app does not file applications, contact an agency on your behalf to change a case, or make immigration decisions.
+
+Official notices come first
+The app provides general information, not legal advice or representation. Using it does not create an attorney-client relationship. Check official notices and agency websites for instructions, appointments and deadlines. If information conflicts, follow the agency’s instructions. Consult a qualified immigration attorney or an accredited representative for advice about your case.
+
+Cases you may track
+Track only your own cases or cases you have permission to access. Check receipt numbers before submitting them. You are responsible for the information you enter and for protecting access to your device. Do not use the app to look up unrelated people, collect case data in bulk, bypass verification or interfere with a service.
+
+Status checks and reminders
+The app shows the last status it was able to retrieve. Check the time of the last successful check. The app may not have events from before you added a case. Website changes, verification requests, outages and device settings may delay or prevent updates. iOS controls when background checks run and whether notifications appear. Keep your own record of deadlines. Setting or moving a reminder does not change an official deadline.
+
+Tools and study material
+Published processing times, visa dates and National Visa Center timeframes do not predict your decision date. Confirm which filing chart applies before filing. Civics questions, answer choices and timers are for practice. A practice score does not guarantee a test result. Check current forms, fees and requirements with the relevant agency before you act.
+
+Optional assistant
+You can use the tracker without AI. If you choose to send a request, the backend AI service may return incomplete or incorrect information. Check every suggested task, quote and date against your original notice. You decide whether to save a suggestion. The assistant cannot submit forms, respond to a notice or schedule an appointment for you. See the Privacy Policy for how the app handles your information.
+
+Cost and outside services
+The app is free to use and does not require a subscription. Government fees and charges from your network provider or other services are separate. External websites and services have their own terms. We do not control their availability, accuracy or decisions.
+
+License and your content
+The App Store license that applies to your download governs your use of the software. You may use the app for its intended purpose on devices you are authorized to use. You retain your rights in material you provide. You allow us and our service providers to process it as needed to deliver the features you request. Do not upload content you have no right to share.
+
+Availability and liability
+We do not guarantee continuous access, delivery of every alert or any immigration outcome. To the extent permitted by law, the service is provided as available, without implied warranties. We are not liable for indirect or consequential losses to the extent the law permits that limitation. Nothing in these terms limits rights or remedies that cannot legally be waived.
+
+Ending use and changes
+You can stop using the app at any time. Clear saved chats and delete cases before removing the app if you want to erase those records on the device. We may restrict access to protect the service from misuse. We will post revised terms with an updated effective date and provide notice or request agreement when required by law.
+
+Contact
+For questions about these terms or help using the app, email hello@monopolapps.com. Do not send immigration records or receipt numbers in support requests.
