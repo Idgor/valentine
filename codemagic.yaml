@@ -13,8 +13,8 @@ workflows:
 
       vars:
         BUNDLE_ID: "com.duskscopeapp"
-        XCODE_PROJECT: "DuckScope.xcodeproj"
-        XCODE_SCHEME: "DuckScope"
+        XCODE_PROJECT: "DuskScope.xcodeproj"
+        XCODE_SCHEME: "DuskScope"
         APP_STORE_APPLE_ID: 6851075623
 
       xcode: latest
