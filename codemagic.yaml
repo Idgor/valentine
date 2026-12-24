@@ -9,13 +9,13 @@ workflows:
     environment:
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: com.nuance.chat
+        bundle_identifier: com.trusttrackerapp
 
       vars:
-        BUNDLE_ID: "com.nuance.chat"
-        XCODE_PROJECT: "Parla.xcodeproj"
-        XCODE_SCHEME: "Parla"
-        APP_STORE_APPLE_ID: 6849791026
+        BUNDLE_ID: "com.trusttrackerapp"
+        XCODE_PROJECT: "TrustTracker.xcodeproj"
+        XCODE_SCHEME: "TrustTracker"
+        APP_STORE_APPLE_ID: 6851070043
 
       xcode: latest
       cocoapods: default
