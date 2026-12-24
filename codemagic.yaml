@@ -15,7 +15,7 @@ workflows:
         BUNDLE_ID: "com.trusttrackerapp"
         XCODE_PROJECT: "TrustTracker.xcodeproj"
         XCODE_SCHEME: "TrustTracker"
-        APP_STORE_APPLE_ID: 6851070043
+        APP_STORE_APPLE_ID: 6851074507
 
       xcode: latest
       cocoapods: default
