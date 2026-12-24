@@ -13,7 +13,7 @@ workflows:
 
       vars:
         BUNDLE_ID: "com.ledlightapp"
-        XCODE_PROJECT: "Runner.xcodeproj"
+        XCODE_PROJECT: "ios/Runner.xcodeproj"
         XCODE_SCHEME: "Runner"
         APP_STORE_APPLE_ID: 6851075823
 
