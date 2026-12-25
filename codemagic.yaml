@@ -19,8 +19,16 @@ workflows:
 
       xcode: latest
       cocoapods: default
+      flutter: stable
 
     scripts:
+      - name: Flutter setup (generate ephemeral SPM package)
+        script: |
+          set -e
+          cd "$CM_BUILD_DIR"
+          flutter config --enable-swift-package-manager
+          flutter pub get
+          flutter build ios --config-only --no-codesign
       - name: Update Xcode project parser
         script: |
           gem install xcodeproj --no-document
