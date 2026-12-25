@@ -64,7 +64,7 @@ workflows:
         script: |
           set -e
           xcode-project build-ipa \
-            --project "$CM_BUILD_DIR/$XCODE_PROJECT" \
+            --workspace "$CM_BUILD_DIR/ios/Runner.xcworkspace" \
             --scheme "$XCODE_SCHEME" \
             --archive-flags="-skipPackagePluginValidation"
 
