@@ -1,0 +1,845 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 63;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03D5E77F22766EABC14F9158 /* Introduction.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD6422DF0F87F7393F327D83 /* Introduction.swift */; };
+		10A4130A1F2045789C036800 /* VoiceAgent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DBB27A1D87F0B9B6C442401 /* VoiceAgent.swift */; };
+		188329E112EDD045E3C74738 /* Installation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A64707FF5169A0B4F87ECB4F /* Installation.swift */; };
+		2DB65E25D4C82DF552CD7F7D /* Plus.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA06254A117D879E6CBBC8FD /* Plus.swift */; };
+		3615171C431F6F72307C1DC4 /* bye.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 2D7D7C6332C1D7D5DFBA4351 /* bye.mp4 */; };
+		395C5368C64A59A5F6A633E4 /* Push.swift in Sources */ = {isa = PBXBuildFile; fileRef = E82CA28BDB07ABEBD39CC240 /* Push.swift */; };
+		4087EF37A9A3175CAA1E9ED3 /* TimeBalance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CFB47BD25A3FC62DDFC614A /* TimeBalance.swift */; };
+		44565D208104E690FADFBE21 /* Minutes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D05EF0E46552B37C71DD803 /* Minutes.swift */; };
+		490A9AC876ECF67078C5C1C5 /* PreviewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B250D754FB486180F3AE49FE /* PreviewTests.swift */; };
+		540D8B3A68174AAC6EFEFBC9 /* VoiceSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BCB83F9183ECEEEA20F6A5F /* VoiceSession.swift */; };
+		5458A79F6F79208CEC7243D9 /* PlanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9324218C073296A0B2B6A7E /* PlanTests.swift */; };
+		559C228CBE3C719BD5CC631B /* ManagedUser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57AE8659DA4040D593569E7B /* ManagedUser.swift */; };
+		567765BFD3EFD6CBC7342A76 /* BackendPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89CB3D0A0F8E5E34FA1FE34A /* BackendPreview.swift */; };
+		5C058A20E676EC8A4B892904 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE4AD60D6C0A48758E09A2C1 /* Settings.swift */; };
+		617BA67E00944A6830F90630 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9D1ABE83D789136A755A3100 /* Assets.xcassets */; };
+		64866E03D5CEFF2418B6DE12 /* ProtocolTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE42C1479AD8443528B61FAA /* ProtocolTests.swift */; };
+		68E1DFFFF2EAFCCA5898F6A9 /* LiveKit in Frameworks */ = {isa = PBXBuildFile; productRef = 34D1AC8C945373F7D8A18FD0 /* LiveKit */; };
+		825E7E8A0195CDECAF2F88C4 /* VoiceCallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A766A26ABA333AE8806A8181 /* VoiceCallView.swift */; };
+		838CCF6722B0431E6EE4E593 /* NuanceAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F30A8173697C6AAFCD73D66 /* NuanceAPI.swift */; };
+		83BCC398B96DED3F9F8403DC /* ConversationPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18510BDC9D57D50CAD678D6B /* ConversationPlan.swift */; };
+		85BAF0353C68DCEEFB2CBB0C /* CallSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 248CBB1DCB1AB6441D6EAE67 /* CallSession.swift */; };
+		85D4F2FA9F9B3E53BD5F3230 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F340C96B2615315FA0F9A88D /* ChatView.swift */; };
+		88B7F48D0A6B5107D607031E /* why.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = ACB84418BE95FC8AD1AB6A50 /* why.mp4 */; };
+		89E19BA19BB70EFBC4B1A9BE /* Welcome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56AED76F2D7120ACED2C9223 /* Welcome.swift */; };
+		8C960F99FE54421FC76EF8DA /* Signals.swift in Sources */ = {isa = PBXBuildFile; fileRef = F96B94E761DA362A38CAEFBB /* Signals.swift */; };
+		8EF18F9F36287B5BABE1A8DF /* NetworkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCAD4425FD682300D0A6DDB5 /* NetworkTests.swift */; };
+		99D5BCB02790FA9353F55D42 /* CallTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98B50C2400B98697F460EA1F /* CallTests.swift */; };
+		9FD365F632D3BE381E7A297B /* PersonalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B38D679500F34BB00E90A3F /* PersonalTests.swift */; };
+		A22B7AB913F31EF5B8DF65D2 /* Personal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929474CE8E871E665451678E /* Personal.swift */; };
+		A82FCF5719759FFA0412727F /* SessionTicket.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C90394E40A4D484EFEBF88B /* SessionTicket.swift */; };
+		A8F47EC99617C4696D7D259C /* talk.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 15DDA54DDE0602FF3D9472FE /* talk.mp4 */; };
+		ABB02C3FEA5B4F1BFC4B4E64 /* ElevenLabs in Frameworks */ = {isa = PBXBuildFile; productRef = B13A093F732F967F4166C8FE /* ElevenLabs */; };
+		AD3B6F867C9866CE4E58AD2C /* UserState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2446129816708ED40C0D8CAF /* UserState.swift */; };
+		AFD146B46CC64D18B553D3CA /* Billing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7469CB023FF0439B84F194ED /* Billing.swift */; };
+		B0F9F9CBBCC66EDF0285AA99 /* ParlaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D787D12A806349F7718346EF /* ParlaApp.swift */; };
+		B3811659B8D84D88E53279CA /* VoiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45FFA21308F0A45D97A2ACF2 /* VoiceTests.swift */; };
+		B71D50E1108647788E977D1F /* QonversionNoIdfa in Frameworks */ = {isa = PBXBuildFile; productRef = 1B278EF9E20F46CF8575E892 /* QonversionNoIdfa */; };
+		B8FC268891A985AFB28E8711 /* hello.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = E68C3208AFD3FB48EE9C58B4 /* hello.mp4 */; };
+		C86B3B4F5A14E3BF33602D29 /* UserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABE2212083CEE45C10738880 /* UserTests.swift */; };
+		CC6C9D006AE8988284BA9081 /* ConversationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4FA750A37D642D98C7C8FCF /* ConversationView.swift */; };
+		CCEB6BF9C622293443DE9504 /* Portrait.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAC30DDE6306B52B9843BCB3 /* Portrait.swift */; };
+		CE11816811A03BE46DB8BD90 /* PersonalAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B4F87DC473955830FBB8295 /* PersonalAPI.swift */; };
+		D3EE5B31E9C138EEEC561CF6 /* LiveMedia.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8371A45E85DF3C7B3549C5 /* LiveMedia.swift */; };
+		D756291822885A36A4252D78 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = E041182D32381C7CBA7EE233 /* AppConfig.swift */; };
+		D8595B4B8B16C2F0BB7E715C /* Recap.swift in Sources */ = {isa = PBXBuildFile; fileRef = A097C7C0069281BC2734309B /* Recap.swift */; };
+		DEC1486F7354DAEAD1039840 /* UserAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11DF601E039AE3BAB4618FF4 /* UserAPI.swift */; };
+		E472F5513D33D9678CA20B67 /* ParlaAPI.json in Resources */ = {isa = PBXBuildFile; fileRef = 75B017C4B744C9EB0FB06689 /* ParlaAPI.json */; };
+		EB1E391C3E23D925E0F48B61 /* IntroPaywall.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5876089EC4190FEAEA63D5D /* IntroPaywall.swift */; };
+		F1A5EBA5E000000000000001 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = F1A5EBA5E000000000000005 /* FirebaseMessaging */; };
+		F1A5EBA5E000000000000003 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = F1A5EBA5E000000000000002 /* GoogleService-Info.plist */; };
+		F9554582106717ADA03B9236 /* MemoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 454E7D7505D11769FB5A41AE /* MemoryView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		2035F96B1E7466AFE8B28489 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 05BB93A5E99C99B886C382E4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EFB362CB5CFF545657219F4C;
+			remoteInfo = Parla;
+		};
+		CB878A9A6682F7982E668726 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 05BB93A5E99C99B886C382E4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EFB362CB5CFF545657219F4C;
+			remoteInfo = Parla;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		05E94BB5B1D94418BE3F4692 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		11DF601E039AE3BAB4618FF4 /* UserAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserAPI.swift; sourceTree = "<group>"; };
+		15DDA54DDE0602FF3D9472FE /* talk.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = talk.mp4; sourceTree = "<group>"; };
+		18510BDC9D57D50CAD678D6B /* ConversationPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationPlan.swift; sourceTree = "<group>"; };
+		1C90394E40A4D484EFEBF88B /* SessionTicket.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionTicket.swift; sourceTree = "<group>"; };
+		1CFB47BD25A3FC62DDFC614A /* TimeBalance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeBalance.swift; sourceTree = "<group>"; };
+		2446129816708ED40C0D8CAF /* UserState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserState.swift; sourceTree = "<group>"; };
+		248CBB1DCB1AB6441D6EAE67 /* CallSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallSession.swift; sourceTree = "<group>"; };
+		2D7D7C6332C1D7D5DFBA4351 /* bye.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = bye.mp4; sourceTree = "<group>"; };
+		3A88C798F5D2482DB78BE210 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		3B4F87DC473955830FBB8295 /* PersonalAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalAPI.swift; sourceTree = "<group>"; };
+		454E7D7505D11769FB5A41AE /* MemoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryView.swift; sourceTree = "<group>"; };
+		45FFA21308F0A45D97A2ACF2 /* VoiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceTests.swift; sourceTree = "<group>"; };
+		4D05EF0E46552B37C71DD803 /* Minutes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Minutes.swift; sourceTree = "<group>"; };
+		5199822C84EF3E9CAD32D982 /* ParlaTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ParlaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		565D533E2B81F1F57E6AC2FE /* Parla.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Parla.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		56AED76F2D7120ACED2C9223 /* Welcome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Welcome.swift; sourceTree = "<group>"; };
+		57AE8659DA4040D593569E7B /* ManagedUser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManagedUser.swift; sourceTree = "<group>"; };
+		5B38D679500F34BB00E90A3F /* PersonalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalTests.swift; sourceTree = "<group>"; };
+		5F9AADD9BA9371BCA105DA1C /* ParlaUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ParlaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6BCB83F9183ECEEEA20F6A5F /* VoiceSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceSession.swift; sourceTree = "<group>"; };
+		7469CB023FF0439B84F194ED /* Billing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Billing.swift; sourceTree = "<group>"; };
+		75B017C4B744C9EB0FB06689 /* ParlaAPI.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ParlaAPI.json; sourceTree = "<group>"; };
+		7F30A8173697C6AAFCD73D66 /* NuanceAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NuanceAPI.swift; sourceTree = "<group>"; };
+		89CB3D0A0F8E5E34FA1FE34A /* BackendPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackendPreview.swift; sourceTree = "<group>"; };
+		929474CE8E871E665451678E /* Personal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Personal.swift; sourceTree = "<group>"; };
+		98B50C2400B98697F460EA1F /* CallTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallTests.swift; sourceTree = "<group>"; };
+		9D1ABE83D789136A755A3100 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9DBB27A1D87F0B9B6C442401 /* VoiceAgent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceAgent.swift; sourceTree = "<group>"; };
+		A097C7C0069281BC2734309B /* Recap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recap.swift; sourceTree = "<group>"; };
+		A64707FF5169A0B4F87ECB4F /* Installation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Installation.swift; sourceTree = "<group>"; };
+		A766A26ABA333AE8806A8181 /* VoiceCallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceCallView.swift; sourceTree = "<group>"; };
+		A9324218C073296A0B2B6A7E /* PlanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanTests.swift; sourceTree = "<group>"; };
+		ABE2212083CEE45C10738880 /* UserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserTests.swift; sourceTree = "<group>"; };
+		ACB84418BE95FC8AD1AB6A50 /* why.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = why.mp4; sourceTree = "<group>"; };
+		AD6422DF0F87F7393F327D83 /* Introduction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Introduction.swift; sourceTree = "<group>"; };
+		B250D754FB486180F3AE49FE /* PreviewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewTests.swift; sourceTree = "<group>"; };
+		BA06254A117D879E6CBBC8FD /* Plus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Plus.swift; sourceTree = "<group>"; };
+		BE42C1479AD8443528B61FAA /* ProtocolTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtocolTests.swift; sourceTree = "<group>"; };
+		BE4AD60D6C0A48758E09A2C1 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
+		C4FA750A37D642D98C7C8FCF /* ConversationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationView.swift; sourceTree = "<group>"; };
+		D787D12A806349F7718346EF /* ParlaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParlaApp.swift; sourceTree = "<group>"; };
+		DB8371A45E85DF3C7B3549C5 /* LiveMedia.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveMedia.swift; sourceTree = "<group>"; };
+		DCAD4425FD682300D0A6DDB5 /* NetworkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkTests.swift; sourceTree = "<group>"; };
+		E041182D32381C7CBA7EE233 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		E5876089EC4190FEAEA63D5D /* IntroPaywall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntroPaywall.swift; sourceTree = "<group>"; };
+		E68C3208AFD3FB48EE9C58B4 /* hello.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = hello.mp4; sourceTree = "<group>"; };
+		E82CA28BDB07ABEBD39CC240 /* Push.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Push.swift; sourceTree = "<group>"; };
+		EAC30DDE6306B52B9843BCB3 /* Portrait.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Portrait.swift; sourceTree = "<group>"; };
+		F1A5EBA5E000000000000002 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		F340C96B2615315FA0F9A88D /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		F96B94E761DA362A38CAEFBB /* Signals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Signals.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		81913F2A5FD6A959FB0500F7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				68E1DFFFF2EAFCCA5898F6A9 /* LiveKit in Frameworks */,
+				ABB02C3FEA5B4F1BFC4B4E64 /* ElevenLabs in Frameworks */,
+				B71D50E1108647788E977D1F /* QonversionNoIdfa in Frameworks */,
+				F1A5EBA5E000000000000001 /* FirebaseMessaging in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		03A7854F8D275C8264BDBE4A /* StoreKit */ = {
+			isa = PBXGroup;
+			children = (
+				3A88C798F5D2482DB78BE210 /* Debug.xcconfig */,
+				05E94BB5B1D94418BE3F4692 /* Release.xcconfig */,
+			);
+			path = StoreKit;
+			sourceTree = "<group>";
+		};
+		1AEF6E801DD3387AE021C40F /* ParlaTests */ = {
+			isa = PBXGroup;
+			children = (
+				ABE2212083CEE45C10738880 /* UserTests.swift */,
+				98B50C2400B98697F460EA1F /* CallTests.swift */,
+				45FFA21308F0A45D97A2ACF2 /* VoiceTests.swift */,
+				5B38D679500F34BB00E90A3F /* PersonalTests.swift */,
+				DCAD4425FD682300D0A6DDB5 /* NetworkTests.swift */,
+				A9324218C073296A0B2B6A7E /* PlanTests.swift */,
+				BE42C1479AD8443528B61FAA /* ProtocolTests.swift */,
+			);
+			path = ParlaTests;
+			sourceTree = "<group>";
+		};
+		1D6CD7262A452D9A52F3D7CA /* Docs */ = {
+			isa = PBXGroup;
+			children = (
+				75B017C4B744C9EB0FB06689 /* ParlaAPI.json */,
+			);
+			path = Docs;
+			sourceTree = "<group>";
+		};
+		1F35A29A09AFCE3BC04243AB /* Parla */ = {
+			isa = PBXGroup;
+			children = (
+				2446129816708ED40C0D8CAF /* UserState.swift */,
+				E041182D32381C7CBA7EE233 /* AppConfig.swift */,
+				9D1ABE83D789136A755A3100 /* Assets.xcassets */,
+				F1A5EBA5E000000000000002 /* GoogleService-Info.plist */,
+				18510BDC9D57D50CAD678D6B /* ConversationPlan.swift */,
+				57AE8659DA4040D593569E7B /* ManagedUser.swift */,
+				E82CA28BDB07ABEBD39CC240 /* Push.swift */,
+				929474CE8E871E665451678E /* Personal.swift */,
+				4D05EF0E46552B37C71DD803 /* Minutes.swift */,
+				D787D12A806349F7718346EF /* ParlaApp.swift */,
+				1CFB47BD25A3FC62DDFC614A /* TimeBalance.swift */,
+				C67A31A3EEE2BCEA4BDF1E61 /* Call */,
+				20A325D41EFB264229359E07 /* Clips */,
+				581D6DF462E7D72D0DBCE4C9 /* Network */,
+				402858FFE9669E41A8FE7219 /* UI */,
+			);
+			path = Parla;
+			sourceTree = "<group>";
+		};
+		20A325D41EFB264229359E07 /* Clips */ = {
+			isa = PBXGroup;
+			children = (
+				2D7D7C6332C1D7D5DFBA4351 /* bye.mp4 */,
+				E68C3208AFD3FB48EE9C58B4 /* hello.mp4 */,
+				15DDA54DDE0602FF3D9472FE /* talk.mp4 */,
+				ACB84418BE95FC8AD1AB6A50 /* why.mp4 */,
+			);
+			path = Clips;
+			sourceTree = "<group>";
+		};
+		402858FFE9669E41A8FE7219 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				C4FA750A37D642D98C7C8FCF /* ConversationView.swift */,
+				AD6422DF0F87F7393F327D83 /* Introduction.swift */,
+				E5876089EC4190FEAEA63D5D /* IntroPaywall.swift */,
+				BA06254A117D879E6CBBC8FD /* Plus.swift */,
+				EAC30DDE6306B52B9843BCB3 /* Portrait.swift */,
+				A766A26ABA333AE8806A8181 /* VoiceCallView.swift */,
+				454E7D7505D11769FB5A41AE /* MemoryView.swift */,
+				F340C96B2615315FA0F9A88D /* ChatView.swift */,
+				A097C7C0069281BC2734309B /* Recap.swift */,
+				BE4AD60D6C0A48758E09A2C1 /* Settings.swift */,
+				56AED76F2D7120ACED2C9223 /* Welcome.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		581D6DF462E7D72D0DBCE4C9 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				11DF601E039AE3BAB4618FF4 /* UserAPI.swift */,
+				3B4F87DC473955830FBB8295 /* PersonalAPI.swift */,
+				89CB3D0A0F8E5E34FA1FE34A /* BackendPreview.swift */,
+				A64707FF5169A0B4F87ECB4F /* Installation.swift */,
+				7469CB023FF0439B84F194ED /* Billing.swift */,
+				7F30A8173697C6AAFCD73D66 /* NuanceAPI.swift */,
+				1C90394E40A4D484EFEBF88B /* SessionTicket.swift */,
+			);
+			path = Network;
+			sourceTree = "<group>";
+		};
+		8BF03DFF92BB893FEA842546 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				565D533E2B81F1F57E6AC2FE /* Parla.app */,
+				5199822C84EF3E9CAD32D982 /* ParlaTests.xctest */,
+				5F9AADD9BA9371BCA105DA1C /* ParlaUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A92E4CD110C8108498F1DDCF = {
+			isa = PBXGroup;
+			children = (
+				1D6CD7262A452D9A52F3D7CA /* Docs */,
+				1F35A29A09AFCE3BC04243AB /* Parla */,
+				1AEF6E801DD3387AE021C40F /* ParlaTests */,
+				BD27A0E48E7CC71989E93BEE /* ParlaUITests */,
+				03A7854F8D275C8264BDBE4A /* StoreKit */,
+				8BF03DFF92BB893FEA842546 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		BD27A0E48E7CC71989E93BEE /* ParlaUITests */ = {
+			isa = PBXGroup;
+			children = (
+				B250D754FB486180F3AE49FE /* PreviewTests.swift */,
+			);
+			path = ParlaUITests;
+			sourceTree = "<group>";
+		};
+		C67A31A3EEE2BCEA4BDF1E61 /* Call */ = {
+			isa = PBXGroup;
+			children = (
+				248CBB1DCB1AB6441D6EAE67 /* CallSession.swift */,
+				DB8371A45E85DF3C7B3549C5 /* LiveMedia.swift */,
+				9DBB27A1D87F0B9B6C442401 /* VoiceAgent.swift */,
+				6BCB83F9183ECEEEA20F6A5F /* VoiceSession.swift */,
+				F96B94E761DA362A38CAEFBB /* Signals.swift */,
+			);
+			path = Call;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		174D2E20DC7E29C5DCFAE14D /* ParlaUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B77A43391ED792C81BD6B290 /* Build configuration list for PBXNativeTarget "ParlaUITests" */;
+			buildPhases = (
+				022E4DD428931B0A3E29D714 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3EF6E616C45009426B0587CF /* PBXTargetDependency */,
+			);
+			name = ParlaUITests;
+			packageProductDependencies = (
+			);
+			productName = ParlaUITests;
+			productReference = 5F9AADD9BA9371BCA105DA1C /* ParlaUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		8B62D5B23E3D5C2E2E13851B /* ParlaTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4903590D89B452CB6EF58512 /* Build configuration list for PBXNativeTarget "ParlaTests" */;
+			buildPhases = (
+				040668A938E97FD8C04B2AFA /* Sources */,
+				C78E1E592939B1AF695E5EF6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				48A0AA989A7A7B4C150BC0E1 /* PBXTargetDependency */,
+			);
+			name = ParlaTests;
+			packageProductDependencies = (
+			);
+			productName = ParlaTests;
+			productReference = 5199822C84EF3E9CAD32D982 /* ParlaTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		EFB362CB5CFF545657219F4C /* Parla */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 82E2F1C2519D186C207E031D /* Build configuration list for PBXNativeTarget "Parla" */;
+			buildPhases = (
+				3BE30CEB1E0F953E266A8BBB /* Sources */,
+				129F5432CAD8670B6447C7D0 /* Resources */,
+				81913F2A5FD6A959FB0500F7 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Parla;
+			packageProductDependencies = (
+				34D1AC8C945373F7D8A18FD0 /* LiveKit */,
+				B13A093F732F967F4166C8FE /* ElevenLabs */,
+				1B278EF9E20F46CF8575E892 /* QonversionNoIdfa */,
+				F1A5EBA5E000000000000005 /* FirebaseMessaging */,
+			);
+			productName = Parla;
+			productReference = 565D533E2B81F1F57E6AC2FE /* Parla.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		05BB93A5E99C99B886C382E4 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					174D2E20DC7E29C5DCFAE14D = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = EFB362CB5CFF545657219F4C;
+					};
+					8B62D5B23E3D5C2E2E13851B = {
+						ProvisioningStyle = Automatic;
+					};
+					EFB362CB5CFF545657219F4C = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = AB82A12A6157517AE84C3CC1 /* Build configuration list for PBXProject "Parla" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = A92E4CD110C8108498F1DDCF;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				F1A5EBA5E000000000000004 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				2E594A8F757D03201E683A94 /* XCRemoteSwiftPackageReference "client-sdk-swift" */,
+				20FB3C40B50A6B26F0C10731 /* XCRemoteSwiftPackageReference "elevenlabs-swift-sdk" */,
+				19341CFB6E9E49EDB124C298 /* XCRemoteSwiftPackageReference "qonversion-ios-sdk" */,
+			);
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EFB362CB5CFF545657219F4C /* Parla */,
+				8B62D5B23E3D5C2E2E13851B /* ParlaTests */,
+				174D2E20DC7E29C5DCFAE14D /* ParlaUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		129F5432CAD8670B6447C7D0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				617BA67E00944A6830F90630 /* Assets.xcassets in Resources */,
+				F1A5EBA5E000000000000003 /* GoogleService-Info.plist in Resources */,
+				3615171C431F6F72307C1DC4 /* bye.mp4 in Resources */,
+				B8FC268891A985AFB28E8711 /* hello.mp4 in Resources */,
+				A8F47EC99617C4696D7D259C /* talk.mp4 in Resources */,
+				88B7F48D0A6B5107D607031E /* why.mp4 in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C78E1E592939B1AF695E5EF6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E472F5513D33D9678CA20B67 /* ParlaAPI.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		022E4DD428931B0A3E29D714 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				490A9AC876ECF67078C5C1C5 /* PreviewTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		040668A938E97FD8C04B2AFA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C86B3B4F5A14E3BF33602D29 /* UserTests.swift in Sources */,
+				99D5BCB02790FA9353F55D42 /* CallTests.swift in Sources */,
+				B3811659B8D84D88E53279CA /* VoiceTests.swift in Sources */,
+				9FD365F632D3BE381E7A297B /* PersonalTests.swift in Sources */,
+				8EF18F9F36287B5BABE1A8DF /* NetworkTests.swift in Sources */,
+				5458A79F6F79208CEC7243D9 /* PlanTests.swift in Sources */,
+				64866E03D5CEFF2418B6DE12 /* ProtocolTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3BE30CEB1E0F953E266A8BBB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DEC1486F7354DAEAD1039840 /* UserAPI.swift in Sources */,
+				CE11816811A03BE46DB8BD90 /* PersonalAPI.swift in Sources */,
+				AD3B6F867C9866CE4E58AD2C /* UserState.swift in Sources */,
+				D756291822885A36A4252D78 /* AppConfig.swift in Sources */,
+				567765BFD3EFD6CBC7342A76 /* BackendPreview.swift in Sources */,
+				85BAF0353C68DCEEFB2CBB0C /* CallSession.swift in Sources */,
+				83BCC398B96DED3F9F8403DC /* ConversationPlan.swift in Sources */,
+				CC6C9D006AE8988284BA9081 /* ConversationView.swift in Sources */,
+				188329E112EDD045E3C74738 /* Installation.swift in Sources */,
+				AFD146B46CC64D18B553D3CA /* Billing.swift in Sources */,
+				03D5E77F22766EABC14F9158 /* Introduction.swift in Sources */,
+				EB1E391C3E23D925E0F48B61 /* IntroPaywall.swift in Sources */,
+				D3EE5B31E9C138EEEC561CF6 /* LiveMedia.swift in Sources */,
+				10A4130A1F2045789C036800 /* VoiceAgent.swift in Sources */,
+				540D8B3A68174AAC6EFEFBC9 /* VoiceSession.swift in Sources */,
+				559C228CBE3C719BD5CC631B /* ManagedUser.swift in Sources */,
+				395C5368C64A59A5F6A633E4 /* Push.swift in Sources */,
+				A22B7AB913F31EF5B8DF65D2 /* Personal.swift in Sources */,
+				44565D208104E690FADFBE21 /* Minutes.swift in Sources */,
+				838CCF6722B0431E6EE4E593 /* NuanceAPI.swift in Sources */,
+				B0F9F9CBBCC66EDF0285AA99 /* ParlaApp.swift in Sources */,
+				2DB65E25D4C82DF552CD7F7D /* Plus.swift in Sources */,
+				CCEB6BF9C622293443DE9504 /* Portrait.swift in Sources */,
+				825E7E8A0195CDECAF2F88C4 /* VoiceCallView.swift in Sources */,
+				F9554582106717ADA03B9236 /* MemoryView.swift in Sources */,
+				85D4F2FA9F9B3E53BD5F3230 /* ChatView.swift in Sources */,
+				D8595B4B8B16C2F0BB7E715C /* Recap.swift in Sources */,
+				A82FCF5719759FFA0412727F /* SessionTicket.swift in Sources */,
+				5C058A20E676EC8A4B892904 /* Settings.swift in Sources */,
+				8C960F99FE54421FC76EF8DA /* Signals.swift in Sources */,
+				4087EF37A9A3175CAA1E9ED3 /* TimeBalance.swift in Sources */,
+				89E19BA19BB70EFBC4B1A9BE /* Welcome.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3EF6E616C45009426B0587CF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EFB362CB5CFF545657219F4C /* Parla */;
+			targetProxy = 2035F96B1E7466AFE8B28489 /* PBXContainerItemProxy */;
+		};
+		48A0AA989A7A7B4C150BC0E1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EFB362CB5CFF545657219F4C /* Parla */;
+			targetProxy = CB878A9A6682F7982E668726 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1CE527F9670DCAE254287D1A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nuance.chat.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Parla.app/Parla";
+			};
+			name = Debug;
+		};
+		305747BD68D8A927F9023316 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 4;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.4.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		6FF97309A5EA213D9C9325A2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nuance.chat.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Parla.app/Parla";
+			};
+			name = Release;
+		};
+		B3244E9BFBCA3A5EBEA7A56B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 4;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.4.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		BF2E8DEF610A76FB46F04CCF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nuance.chat.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Parla;
+			};
+			name = Release;
+		};
+		CD3FF1D76FA3AD205923F0D5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 05E94BB5B1D94418BE3F4692 /* Release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 7;
+				INFOPLIST_KEY_CFBundleDisplayName = "Nuance AI";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Turn on your front camera to let Mira see you during the call.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Your AI companion uses your microphone to hear you during the call.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nuance.chat;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		F25CF7572210549243733434 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3A88C798F5D2482DB78BE210 /* Debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 7;
+				INFOPLIST_KEY_CFBundleDisplayName = "Nuance AI";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Turn on your front camera to let Mira see you during the call.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Your AI companion uses your microphone to hear you during the call.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nuance.chat;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		FBCFD7F0157CB7A8EA3CE177 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nuance.chat.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Parla;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4903590D89B452CB6EF58512 /* Build configuration list for PBXNativeTarget "ParlaTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1CE527F9670DCAE254287D1A /* Debug */,
+				6FF97309A5EA213D9C9325A2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		82E2F1C2519D186C207E031D /* Build configuration list for PBXNativeTarget "Parla" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F25CF7572210549243733434 /* Debug */,
+				CD3FF1D76FA3AD205923F0D5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AB82A12A6157517AE84C3CC1 /* Build configuration list for PBXProject "Parla" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				305747BD68D8A927F9023316 /* Debug */,
+				B3244E9BFBCA3A5EBEA7A56B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B77A43391ED792C81BD6B290 /* Build configuration list for PBXNativeTarget "ParlaUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FBCFD7F0157CB7A8EA3CE177 /* Debug */,
+				BF2E8DEF610A76FB46F04CCF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		19341CFB6E9E49EDB124C298 /* XCRemoteSwiftPackageReference "qonversion-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/qonversion/qonversion-ios-sdk.git";
+			requirement = {
+				kind = exactVersion;
+				version = 6.18.0;
+			};
+		};
+		20FB3C40B50A6B26F0C10731 /* XCRemoteSwiftPackageReference "elevenlabs-swift-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/elevenlabs/elevenlabs-swift-sdk.git";
+			requirement = {
+				kind = exactVersion;
+				version = 4.0.0;
+			};
+		};
+		2E594A8F757D03201E683A94 /* XCRemoteSwiftPackageReference "client-sdk-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/livekit/client-sdk-swift.git";
+			requirement = {
+				kind = exactVersion;
+				version = 2.21.0;
+			};
+		};
+		F1A5EBA5E000000000000004 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = exactVersion;
+				version = 13.3.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1B278EF9E20F46CF8575E892 /* QonversionNoIdfa */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 19341CFB6E9E49EDB124C298 /* XCRemoteSwiftPackageReference "qonversion-ios-sdk" */;
+			productName = QonversionNoIdfa;
+		};
+		34D1AC8C945373F7D8A18FD0 /* LiveKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2E594A8F757D03201E683A94 /* XCRemoteSwiftPackageReference "client-sdk-swift" */;
+			productName = LiveKit;
+		};
+		B13A093F732F967F4166C8FE /* ElevenLabs */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 20FB3C40B50A6B26F0C10731 /* XCRemoteSwiftPackageReference "elevenlabs-swift-sdk" */;
+			productName = ElevenLabs;
+		};
+		F1A5EBA5E000000000000005 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F1A5EBA5E000000000000004 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 05BB93A5E99C99B886C382E4 /* Project object */;
+}

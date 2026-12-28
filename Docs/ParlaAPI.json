@@ -1,0 +1,2139 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Parla app backend",
+    "version": "1.6.0",
+    "description": "Auth as in our other apps. Every call sends `Authorization: Bearer <app token>`: a JWT the app signs itself with the app key (HS512), claims `{\"sub\": \"parla\", \"iat\": <now>, \"exp\": <now + 12 h>}`; `exp` is required and at most 48 h ahead. On the first launch the app creates its user with `POST /v1/users` and keeps the returned `uuid` in the Keychain; every other call names the user with `X-User-Id: <uuid>`. 401 `unauthorized`: the app token is wrong (another key, or the device clock is off). 401 `unknown_user` or 404 `user_not_found`: the server doesn't know the user; create a new one. Purchases: the app sells through the Qonversion SDK (when `policy.purchasesEnabled`), gives the SDK the user's `uuid` as its custom user id and sends the Qonversion ID with `PUT /v1/users/{uuid}` (`qonversion_id`). Qonversion's webhooks credit the purchase on the server: Plus sets `balance.included` to the weekly allowance and `balance.plan` until the paid period ends, a pack adds to `balance.extra`, a refunded pack takes back what is left of it. There is no purchase route: after a purchase the app reads `GET /v1/state` again."
+  },
+  "servers": [
+    {
+      "url": "https://backend-stage.nuancelabs.online",
+      "description": "Stage"
+    },
+    {
+      "url": "https://backend-prod.nuancelabs.online",
+      "description": "Production"
+    }
+  ],
+  "security": [
+    {
+      "appBearer": []
+    }
+  ],
+  "paths": {
+    "/v1/users": {
+      "post": {
+        "operationId": "createUser",
+        "summary": "Create the user of this install, with the free trial",
+        "description": "Called on the first launch, and again only when the server doesn't know the stored uuid. No X-User-Id.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created. Store `uuid`: it identifies the user from then on.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`unauthorized`: no valid app token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "`invalid_request` and other failures.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/UserToken"
+          }
+        ]
+      }
+    },
+    "/v1/users/{user_uuid}": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "user_uuid",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "example": "00000000-0000-4000-8000-000000000001"
+        }
+      ],
+      "get": {
+        "operationId": "getUser",
+        "summary": "Read the user",
+        "responses": {
+          "200": {
+            "description": "The user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`unauthorized`: no valid app token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`user_not_found`: no user with this uuid; create a new one.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/UserToken"
+          }
+        ]
+      },
+      "put": {
+        "operationId": "updateUser",
+        "summary": "Update the user's app version or Qonversion ID (on every launch)",
+        "description": "Partial update: fields left out are unchanged; `qonversion_id: null` clears it.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`unauthorized`: no valid app token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`user_not_found`: no user with this uuid; create a new one.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "`invalid_request` and other failures.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/UserToken"
+          }
+        ]
+      }
+    },
+    "/v1/state": {
+      "get": {
+        "operationId": "getState",
+        "summary": "Read account, wallet and effective policy",
+        "responses": {
+          "200": {
+            "description": "Confirmed result. Cache-Control: no-store",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserState"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Not confirmed. For unfinished calls retry finish with the same requestID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/UserId"
+          },
+          {
+            "$ref": "#/components/parameters/UserToken"
+          }
+        ]
+      }
+    },
+    "/v1/calls": {
+      "post": {
+        "operationId": "reserveCall",
+        "summary": "Reserve time and create a Nuance conversation once",
+        "responses": {
+          "200": {
+            "description": "Confirmed result. Cache-Control: no-store",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallGrant"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Not confirmed. For unfinished calls retry finish with the same requestID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/UserId"
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^start-[a-f0-9-]{36}$"
+            },
+            "example": "start-00000000-0000-4000-8000-000000000002"
+          },
+          {
+            "$ref": "#/components/parameters/UserToken"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CallRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/voice-calls": {
+      "post": {
+        "operationId": "reserveVoiceCall",
+        "summary": "Reserve time and create a voice conversation (ElevenLabs) once",
+        "responses": {
+          "200": {
+            "description": "Confirmed result. Cache-Control: no-store",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VoiceGrant"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Not confirmed. For unfinished calls retry finish with the same requestID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/UserId"
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^start-[a-f0-9-]{36}$"
+            },
+            "example": "start-00000000-0000-4000-8000-000000000002"
+          },
+          {
+            "$ref": "#/components/parameters/UserToken"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CallRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/calls/{requestID}/finish": {
+      "post": {
+        "operationId": "settleCall",
+        "summary": "Close or cancel once, including late or missing starts. Never trust a client duration.",
+        "responses": {
+          "200": {
+            "description": "Confirmed result. Cache-Control: no-store",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserState"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Voice calls only: the time is not confirmed yet (settling). The seconds stay reserved. Repeat finish after retry_after_seconds.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                },
+                "example": {
+                  "code": "settling",
+                  "retry_after_seconds": 2
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Not confirmed. For unfinished calls retry finish with the same requestID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/UserId"
+          },
+          {
+            "in": "path",
+            "name": "requestID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^finish-[a-f0-9-]{36}$"
+            },
+            "example": "finish-00000000-0000-4000-8000-000000000002"
+          },
+          {
+            "$ref": "#/components/parameters/UserToken"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Finish"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/chat/messages": {
+      "get": {
+        "operationId": "getChatMessages",
+        "summary": "A page of the chat: the latest, or those before a message",
+        "responses": {
+          "200": {
+            "description": "Cache-Control: no-store",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "See Failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/UserId"
+          },
+          {
+            "$ref": "#/components/parameters/UserToken"
+          },
+          {
+            "in": "query",
+            "name": "before",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "sendChatMessage",
+        "summary": "Send a message and wait for the reply (up to 30 s)",
+        "responses": {
+          "200": {
+            "description": "Cache-Control: no-store",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatAnswer"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "See Failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/UserId"
+          },
+          {
+            "$ref": "#/components/parameters/UserToken"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatSend"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteChatMessages",
+        "summary": "Delete the whole chat",
+        "responses": {
+          "204": {
+            "description": "Done. Safe to repeat."
+          },
+          "default": {
+            "description": "See Failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/UserId"
+          },
+          {
+            "$ref": "#/components/parameters/UserToken"
+          }
+        ]
+      }
+    },
+    "/v1/memories": {
+      "get": {
+        "operationId": "getMemories",
+        "summary": "The user's notes",
+        "responses": {
+          "200": {
+            "description": "Cache-Control: no-store",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "See Failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/UserId"
+          },
+          {
+            "$ref": "#/components/parameters/UserToken"
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteMemories",
+        "summary": "Delete all notes and planned check-ins",
+        "responses": {
+          "204": {
+            "description": "Done. Safe to repeat."
+          },
+          "default": {
+            "description": "See Failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/UserId"
+          },
+          {
+            "$ref": "#/components/parameters/UserToken"
+          }
+        ]
+      }
+    },
+    "/v1/memories/{memoryID}": {
+      "patch": {
+        "operationId": "updateMemory",
+        "summary": "Correct a note",
+        "responses": {
+          "200": {
+            "description": "Cache-Control: no-store",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Memory"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "See Failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/UserId"
+          },
+          {
+            "$ref": "#/components/parameters/UserToken"
+          },
+          {
+            "in": "path",
+            "name": "memoryID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemoryUpdate"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteMemory",
+        "summary": "Delete a note and its check-in",
+        "responses": {
+          "204": {
+            "description": "Done. Safe to repeat."
+          },
+          "default": {
+            "description": "See Failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/UserId"
+          },
+          {
+            "$ref": "#/components/parameters/UserToken"
+          },
+          {
+            "in": "path",
+            "name": "memoryID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/preferences": {
+      "get": {
+        "operationId": "getPreferences",
+        "summary": "Consents and choices",
+        "responses": {
+          "200": {
+            "description": "Cache-Control: no-store",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Preferences"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "See Failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/UserId"
+          },
+          {
+            "$ref": "#/components/parameters/UserToken"
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updatePreferences",
+        "summary": "Change some of them",
+        "responses": {
+          "200": {
+            "description": "Cache-Control: no-store",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Preferences"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "See Failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/UserId"
+          },
+          {
+            "$ref": "#/components/parameters/UserToken"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreferencesUpdate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/devices/{deviceID}/push": {
+      "put": {
+        "operationId": "setPushToken",
+        "summary": "Send notifications to this device",
+        "responses": {
+          "204": {
+            "description": "Done. Safe to repeat."
+          },
+          "default": {
+            "description": "See Failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/UserId"
+          },
+          {
+            "$ref": "#/components/parameters/UserToken"
+          },
+          {
+            "in": "path",
+            "name": "deviceID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushToken"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deletePushToken",
+        "summary": "Stop notifications to this device",
+        "responses": {
+          "204": {
+            "description": "Done. Safe to repeat."
+          },
+          "default": {
+            "description": "See Failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/UserId"
+          },
+          {
+            "$ref": "#/components/parameters/UserToken"
+          },
+          {
+            "in": "path",
+            "name": "deviceID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "appBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "The app token: HS512 with the app key, `sub` \"parla\", `exp` at most 48 h ahead."
+      }
+    },
+    "schemas": {
+      "UserCreate": {
+        "type": "object",
+        "required": [
+          "app_version"
+        ],
+        "properties": {
+          "app_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "App version, e.g. `0.5.0`."
+          },
+          "qonversion_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "The user's Qonversion ID (the SDK's userInfo): purchases are credited to the user with it."
+          }
+        },
+        "examples": [
+          {
+            "app_version": "0.5.0"
+          }
+        ]
+      },
+      "UserUpdate": {
+        "type": "object",
+        "properties": {
+          "app_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "App version, e.g. `0.5.0`."
+          },
+          "qonversion_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "The user's Qonversion ID (the SDK's userInfo): purchases are credited to the user with it."
+          }
+        },
+        "examples": [
+          {
+            "app_version": "0.5.1",
+            "qonversion_id": "QON_3f1c9a0e2b"
+          }
+        ]
+      },
+      "User": {
+        "type": "object",
+        "required": [
+          "uuid",
+          "app_version",
+          "qonversion_id",
+          "created_at"
+        ],
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "app_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "qonversion_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "examples": [
+          {
+            "uuid": "00000000-0000-4000-8000-000000000001",
+            "app_version": "0.5.0",
+            "qonversion_id": null,
+            "created_at": "2026-12-19T12:00:00Z"
+          }
+        ]
+      },
+      "StoreItem": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "minutes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]{1,160}$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "weekly",
+              "monthly",
+              "yearly",
+              "pack"
+            ]
+          },
+          "minutes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          }
+        },
+        "description": "The minutes per subscription allowance period or one-time pack. Never repurpose a sold product ID."
+      },
+      "Plan": {
+        "type": "object",
+        "required": [
+          "item",
+          "nextChangeAt",
+          "endsAt"
+        ],
+        "properties": {
+          "item": {
+            "$ref": "#/components/schemas/StoreItem"
+          },
+          "nextChangeAt": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 253402300799,
+            "description": "Unix time in seconds, UTC"
+          },
+          "endsAt": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 253402300799,
+            "description": "Unix time in seconds, UTC"
+          }
+        }
+      },
+      "Balance": {
+        "type": "object",
+        "required": [
+          "trial",
+          "included",
+          "extra"
+        ],
+        "properties": {
+          "trial": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 86400
+          },
+          "included": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 60000000
+          },
+          "extra": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "plan": {
+            "$ref": "#/components/schemas/Plan"
+          }
+        },
+        "description": "Available seconds after reservations. Omit plan if inactive. Included cannot exceed the active plan allowance."
+      },
+      "Topic": {
+        "type": "object",
+        "required": [
+          "id",
+          "interest",
+          "icon",
+          "title",
+          "detail",
+          "opening"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]{1,160}$"
+          },
+          "interest": {
+            "type": "string",
+            "enum": [
+              "chat",
+              "english",
+              "imagination"
+            ]
+          },
+          "icon": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]{1,160}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 200
+          },
+          "opening": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        }
+      },
+      "Policy": {
+        "type": "object",
+        "required": [
+          "trialSeconds",
+          "maxCallSeconds",
+          "refreshSeconds",
+          "callsEnabled",
+          "purchasesEnabled",
+          "camera",
+          "captions",
+          "personalization",
+          "introduction",
+          "ratings",
+          "topics",
+          "catalog"
+        ],
+        "properties": {
+          "trialSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 86400
+          },
+          "maxCallSeconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3600
+          },
+          "refreshSeconds": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 3600
+          },
+          "callsEnabled": {
+            "type": "boolean"
+          },
+          "purchasesEnabled": {
+            "type": "boolean"
+          },
+          "camera": {
+            "type": "boolean"
+          },
+          "captions": {
+            "type": "boolean"
+          },
+          "personalization": {
+            "type": "boolean"
+          },
+          "introduction": {
+            "type": "boolean"
+          },
+          "ratings": {
+            "type": "boolean"
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Topic"
+            },
+            "maxItems": 100
+          },
+          "catalog": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoreItem"
+            },
+            "maxItems": 100
+          },
+          "message": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 300
+          },
+          "supportURL": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "privacyURL": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "termsURL": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "appStoreURL": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://apps\\.apple\\.com/"
+          },
+          "minutesInfo": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1200
+          },
+          "planNote": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 300
+          },
+          "packNote": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 300
+          },
+          "warningSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3600
+          },
+          "minimumBuild": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "voiceEnabled": {
+            "type": "boolean",
+            "description": "Voice calls may start, while callsEnabled too. Left out: no."
+          },
+          "voiceCapsSeconds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 60,
+              "maximum": 3600
+            },
+            "maxItems": 100,
+            "description": "The lengths a voice call can have, ascending. The call gets the longest one within the plan, the balance and maxCallSeconds."
+          },
+          "chatEnabled": {
+            "type": "boolean",
+            "description": "The text chat. Missing: false."
+          },
+          "chatUnlimited": {
+            "type": "boolean",
+            "description": "Optional iOS Pro copy override. Set false for metered chat. This does not grant access or change server quota enforcement."
+          },
+          "memoryEnabled": {
+            "type": "boolean",
+            "description": "The user may turn on the memory. Missing: false."
+          },
+          "checkInsEnabled": {
+            "type": "boolean",
+            "description": "The user may turn on check-ins. Missing: false."
+          }
+        }
+      },
+      "UserState": {
+        "type": "object",
+        "required": [
+          "schema",
+          "userID",
+          "revision",
+          "balance",
+          "policy"
+        ],
+        "properties": {
+          "schema": {
+            "type": "integer",
+            "const": 1
+          },
+          "userID": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9223372036854775807
+          },
+          "balance": {
+            "$ref": "#/components/schemas/Balance"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/Policy"
+          }
+        },
+        "description": "Atomic snapshot for the authenticated account. Increase revision on every balance, access or policy change.",
+        "examples": [
+          {
+            "schema": 1,
+            "userID": "00000000-0000-4000-8000-000000000001",
+            "revision": 12,
+            "balance": {
+              "trial": 0,
+              "included": 600,
+              "extra": 600,
+              "plan": {
+                "item": {
+                  "id": "com.nuance.week",
+                  "kind": "weekly",
+                  "minutes": 10
+                },
+                "nextChangeAt": 2051222400,
+                "endsAt": 2051222400
+              }
+            },
+            "policy": {
+              "trialSeconds": 90,
+              "maxCallSeconds": 300,
+              "refreshSeconds": 60,
+              "callsEnabled": true,
+              "purchasesEnabled": true,
+              "camera": false,
+              "captions": true,
+              "personalization": true,
+              "introduction": true,
+              "ratings": true,
+              "topics": [
+                {
+                  "id": "cafe",
+                  "interest": "english",
+                  "icon": "cup.and.saucer",
+                  "title": "The corner café",
+                  "detail": "Order coffee in English",
+                  "opening": "Greet me as the barista and ask what I would like to order."
+                }
+              ],
+              "catalog": [
+                {
+                  "id": "com.nuance.week",
+                  "kind": "weekly",
+                  "minutes": 10
+                },
+                {
+                  "id": "com.nuance.30min",
+                  "kind": "pack",
+                  "minutes": 30
+                }
+              ],
+              "planNote": "Unused Plus minutes don’t roll over.",
+              "packNote": "One-time packs never expire.",
+              "warningSeconds": 30,
+              "minimumBuild": 4
+            }
+          }
+        ]
+      },
+      "ConversationPlan": {
+        "type": "object",
+        "required": [
+          "nickname",
+          "interest",
+          "tone",
+          "length",
+          "expressiveness",
+          "seconds"
+        ],
+        "properties": {
+          "nickname": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 24,
+            "pattern": "^[A-Za-z '-]*$"
+          },
+          "interest": {
+            "type": "string",
+            "enum": [
+              "chat",
+              "english",
+              "imagination"
+            ]
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "warm",
+              "playful",
+              "calm"
+            ]
+          },
+          "length": {
+            "type": "string",
+            "enum": [
+              "short",
+              "natural",
+              "detailed"
+            ]
+          },
+          "expressiveness": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "topic": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]{1,160}$"
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3600
+          }
+        }
+      },
+      "CallRequest": {
+        "type": "object",
+        "required": [
+          "requestID",
+          "revision",
+          "plan",
+          "timezone"
+        ],
+        "properties": {
+          "requestID": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "plan": {
+            "$ref": "#/components/schemas/ConversationPlan"
+          },
+          "timezone": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "examples": [
+          {
+            "requestID": "00000000-0000-4000-8000-000000000002",
+            "revision": 12,
+            "timezone": "Europe/Warsaw",
+            "plan": {
+              "nickname": "",
+              "interest": "english",
+              "tone": "warm",
+              "length": "natural",
+              "expressiveness": 1,
+              "topic": "cafe",
+              "seconds": 300
+            }
+          }
+        ]
+      },
+      "CallGrant": {
+        "type": "object",
+        "required": [
+          "requestID",
+          "userID",
+          "conversationID",
+          "token",
+          "grantedSeconds"
+        ],
+        "properties": {
+          "requestID": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "userID": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "conversationID": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "token": {
+            "type": "string",
+            "minLength": 4,
+            "pattern": "^st_"
+          },
+          "grantedSeconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3600
+          },
+          "firstLine": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "examples": [
+          {
+            "requestID": "00000000-0000-4000-8000-000000000002",
+            "userID": "00000000-0000-4000-8000-000000000001",
+            "conversationID": "00000000-0000-4000-8000-000000000003",
+            "token": "st_example",
+            "grantedSeconds": 120,
+            "firstLine": "Greet me as the barista and ask what I would like to order."
+          }
+        ]
+      },
+      "VoiceGrant": {
+        "type": "object",
+        "required": [
+          "requestID",
+          "userID",
+          "conversationID",
+          "token",
+          "grantedSeconds",
+          "variables"
+        ],
+        "properties": {
+          "requestID": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "userID": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "conversationID": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "At ElevenLabs. Not a UUID."
+          },
+          "token": {
+            "type": "string",
+            "minLength": 1,
+            "description": "WebRTC token of this conversation. Never log it."
+          },
+          "grantedSeconds": {
+            "type": "integer",
+            "minimum": 60,
+            "maximum": 3600
+          },
+          "variables": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Dynamic variables of the agent."
+          },
+          "context": {
+            "type": "string",
+            "maxLength": 4000,
+            "description": "Notes from earlier conversations, sent as conversation_context. Only with memory on and the consent `voice`."
+          }
+        },
+        "examples": [
+          {
+            "requestID": "00000000-0000-4000-8000-000000000002",
+            "userID": "00000000-0000-4000-8000-000000000001",
+            "conversationID": "conv_example",
+            "token": "example-webrtc-token",
+            "grantedSeconds": 120,
+            "variables": {
+              "first_message": "Hi! What's on your mind?",
+              "conversation_style": "Your tone is warm. Usually reply in one or two sentences.",
+              "conversation_topic": "No set topic. Follow what they bring up."
+            },
+            "context": "Today is Tuesday, 2026-12-22.\n- \"The user has a second date on Friday, 25 December 2026.\" (event: Friday, 2026-12-25)"
+          }
+        ]
+      },
+      "Finish": {
+        "type": "object",
+        "additionalProperties": false,
+        "examples": [
+          {}
+        ]
+      },
+      "Failure": {
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "retry_after_seconds": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "ChatSend": {
+        "type": "object",
+        "required": [
+          "clientMessageID",
+          "text"
+        ],
+        "properties": {
+          "clientMessageID": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "tone": {
+            "enum": [
+              "warm",
+              "playful",
+              "calm"
+            ]
+          },
+          "length": {
+            "enum": [
+              "short",
+              "natural",
+              "detailed"
+            ]
+          },
+          "timezone": {
+            "type": "string"
+          }
+        },
+        "description": "The same clientMessageID on every retry of one message.",
+        "examples": [
+          {
+            "clientMessageID": "00000000-0000-4000-8000-000000000003",
+            "text": "Great, we're meeting again on Friday.",
+            "tone": "warm",
+            "length": "natural",
+            "timezone": "Europe/Warsaw"
+          }
+        ]
+      },
+      "ChatCall": {
+        "type": "object",
+        "required": [
+          "seconds"
+        ],
+        "properties": {
+          "seconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "topic": {
+            "type": "string"
+          }
+        }
+      },
+      "ChatMessage": {
+        "type": "object",
+        "required": [
+          "id",
+          "role",
+          "source",
+          "text",
+          "status",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "role": {
+            "enum": [
+              "user",
+              "assistant",
+              "call"
+            ]
+          },
+          "source": {
+            "enum": [
+              "chat",
+              "check_in",
+              "voice",
+              "video"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "done",
+              "generating",
+              "failed",
+              "refused"
+            ]
+          },
+          "createdAt": {
+            "type": "integer"
+          },
+          "clientMessageID": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "call": {
+            "$ref": "#/components/schemas/ChatCall"
+          }
+        },
+        "examples": [
+          {
+            "id": "00000000-0000-4000-8000-000000000004",
+            "role": "user",
+            "source": "chat",
+            "text": "Great, we're meeting again on Friday.",
+            "status": "done",
+            "createdAt": 1798020000,
+            "clientMessageID": "00000000-0000-4000-8000-000000000003"
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000005",
+            "role": "assistant",
+            "source": "chat",
+            "text": "Oh, nice! What are you two doing?",
+            "status": "done",
+            "createdAt": 1798020003
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000006",
+            "role": "assistant",
+            "source": "check_in",
+            "text": "How did last night go?",
+            "status": "done",
+            "createdAt": 1798019000
+          },
+          {
+            "id": "00000000-0000-4000-8000-000000000007",
+            "role": "call",
+            "source": "video",
+            "text": "",
+            "status": "done",
+            "createdAt": 1797940000,
+            "call": {
+              "seconds": 95,
+              "topic": "cafe"
+            }
+          }
+        ]
+      },
+      "ChatPage": {
+        "type": "object",
+        "required": [
+          "messages",
+          "hasMore"
+        ],
+        "properties": {
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChatMessage"
+            },
+            "description": "Oldest first."
+          },
+          "hasMore": {
+            "type": "boolean"
+          }
+        },
+        "examples": [
+          {
+            "messages": [
+              {
+                "id": "00000000-0000-4000-8000-000000000007",
+                "role": "call",
+                "source": "video",
+                "text": "",
+                "status": "done",
+                "createdAt": 1797940000,
+                "call": {
+                  "seconds": 95,
+                  "topic": "cafe"
+                }
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000006",
+                "role": "assistant",
+                "source": "check_in",
+                "text": "How did last night go?",
+                "status": "done",
+                "createdAt": 1798019000
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000004",
+                "role": "user",
+                "source": "chat",
+                "text": "Great, we're meeting again on Friday.",
+                "status": "done",
+                "createdAt": 1798020000,
+                "clientMessageID": "00000000-0000-4000-8000-000000000003"
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000005",
+                "role": "assistant",
+                "source": "chat",
+                "text": "Oh, nice! What are you two doing?",
+                "status": "done",
+                "createdAt": 1798020003
+              }
+            ],
+            "hasMore": false
+          }
+        ]
+      },
+      "ChatAnswer": {
+        "type": "object",
+        "required": [
+          "message",
+          "reply",
+          "remaining"
+        ],
+        "properties": {
+          "message": {
+            "$ref": "#/components/schemas/ChatMessage"
+          },
+          "reply": {
+            "$ref": "#/components/schemas/ChatMessage"
+          },
+          "remaining": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "examples": [
+          {
+            "message": {
+              "id": "00000000-0000-4000-8000-000000000004",
+              "role": "user",
+              "source": "chat",
+              "text": "Great, we're meeting again on Friday.",
+              "status": "done",
+              "createdAt": 1798020000,
+              "clientMessageID": "00000000-0000-4000-8000-000000000003"
+            },
+            "reply": {
+              "id": "00000000-0000-4000-8000-000000000005",
+              "role": "assistant",
+              "source": "chat",
+              "text": "Oh, nice! What are you two doing?",
+              "status": "done",
+              "createdAt": 1798020003
+            },
+            "remaining": 49
+          }
+        ]
+      },
+      "Memory": {
+        "type": "object",
+        "required": [
+          "id",
+          "fact",
+          "source",
+          "updatedAt",
+          "expiresAt",
+          "version"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fact": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "source": {
+            "enum": [
+              "chat",
+              "voice",
+              "video",
+              "user"
+            ]
+          },
+          "eventDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "updatedAt": {
+            "type": "integer"
+          },
+          "expiresAt": {
+            "type": "integer"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "examples": [
+          {
+            "id": "00000000-0000-4000-8000-000000000008",
+            "fact": "The user has a second date on Friday, 25 December 2026.",
+            "source": "chat",
+            "eventDate": "2026-12-25",
+            "updatedAt": 1798020010,
+            "expiresAt": 1800745200,
+            "version": 2
+          }
+        ]
+      },
+      "MemoryList": {
+        "type": "object",
+        "required": [
+          "memories"
+        ],
+        "properties": {
+          "memories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Memory"
+            }
+          }
+        },
+        "examples": [
+          {
+            "memories": [
+              {
+                "id": "00000000-0000-4000-8000-000000000008",
+                "fact": "The user has a second date on Friday, 25 December 2026.",
+                "source": "chat",
+                "eventDate": "2026-12-25",
+                "updatedAt": 1798020010,
+                "expiresAt": 1800745200,
+                "version": 2
+              }
+            ]
+          }
+        ]
+      },
+      "MemoryUpdate": {
+        "type": "object",
+        "required": [
+          "version"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "fact": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 200
+          },
+          "eventDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          }
+        },
+        "description": "version: the one shown. eventDate null clears the date.",
+        "examples": [
+          {
+            "version": 2,
+            "fact": "The user has a second date on Saturday.",
+            "eventDate": "2026-12-26"
+          }
+        ]
+      },
+      "Preferences": {
+        "type": "object",
+        "required": [
+          "consents",
+          "requiredConsents",
+          "memoryEnabled",
+          "checkInsEnabled",
+          "checkInsPerWeek",
+          "quietStart",
+          "quietEnd",
+          "timezone"
+        ],
+        "properties": {
+          "consents": {
+            "type": "object",
+            "propertyNames": {
+              "enum": [
+                "chat",
+                "voice",
+                "video",
+                "memory",
+                "checkIns"
+              ]
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "requiredConsents": {
+            "type": "object",
+            "propertyNames": {
+              "enum": [
+                "chat",
+                "voice",
+                "video",
+                "memory",
+                "checkIns"
+              ]
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "memoryEnabled": {
+            "type": "boolean"
+          },
+          "checkInsEnabled": {
+            "type": "boolean"
+          },
+          "checkInsPerWeek": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7
+          },
+          "quietStart": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439
+          },
+          "quietEnd": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439
+          },
+          "timezone": {
+            "type": "string"
+          }
+        },
+        "examples": [
+          {
+            "consents": {
+              "chat": 1,
+              "memory": 1
+            },
+            "requiredConsents": {
+              "chat": 1,
+              "voice": 1,
+              "video": 1,
+              "memory": 1,
+              "checkIns": 1
+            },
+            "memoryEnabled": true,
+            "checkInsEnabled": false,
+            "checkInsPerWeek": 2,
+            "quietStart": 1260,
+            "quietEnd": 540,
+            "timezone": "Europe/Warsaw"
+          }
+        ]
+      },
+      "PreferencesUpdate": {
+        "type": "object",
+        "required": [],
+        "properties": {
+          "consents": {
+            "type": "object",
+            "propertyNames": {
+              "enum": [
+                "chat",
+                "voice",
+                "video",
+                "memory",
+                "checkIns"
+              ]
+            },
+            "additionalProperties": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "description": "null withdraws it."
+          },
+          "memoryEnabled": {
+            "type": "boolean"
+          },
+          "checkInsEnabled": {
+            "type": "boolean"
+          },
+          "checkInsPerWeek": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7
+          },
+          "quietStart": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439
+          },
+          "quietEnd": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439
+          },
+          "timezone": {
+            "type": "string"
+          }
+        },
+        "examples": [
+          {
+            "consents": {
+              "memory": 1
+            },
+            "memoryEnabled": true,
+            "timezone": "Europe/Warsaw"
+          }
+        ]
+      },
+      "PushToken": {
+        "type": "object",
+        "required": [
+          "token"
+        ],
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "The FCM registration token, as the Firebase SDK gives it (not the APNs token).",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "^[\\x21-\\x7e]+$"
+          }
+        },
+        "examples": [
+          {
+            "token": "example-installation:APA91bExampleRegistrationToken"
+          }
+        ]
+      }
+    },
+    "parameters": {
+      "UserId": {
+        "in": "header",
+        "name": "X-User-Id",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "description": "The `uuid` from POST /v1/users. 401 `unknown_user` when missing or unknown: create a new user.",
+        "example": "00000000-0000-4000-8000-000000000001"
+      },
+      "UserToken": {
+        "in": "header",
+        "name": "X-User-Token",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{32,128}$"
+        },
+        "description": "The user's secret: 32 random bytes the app made before creating the user, base64url, in the Keychain. The first one a user comes with (POST or PUT /v1/users) is theirs; then every call needs it (401 `invalid_user_token`).",
+        "example": "example-user-secret-example-user-secret-000"
+      }
+    }
+  }
+}

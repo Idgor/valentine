@@ -1,0 +1,2 @@
+INFOPLIST_FILE = StoreKit/Local.Stage.plist
+INFOPLIST_FILE[sdk=iphonesimulator*] = StoreKit/Local.Stage.plist
