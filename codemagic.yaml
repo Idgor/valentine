@@ -4,15 +4,15 @@ workflows:
     max_build_duration: 120
     instance_type: mac_mini_m1
     integrations:
-      app_store_connect: monopolappsAPI
+      app_store_connect: CodeMagicFlowers
 
     environment:
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: com.trusttrackerapp
+        bundle_identifier: com.nuance.chat
 
       vars:
-        BUNDLE_ID: "com.trusttrackerapp"
+        BUNDLE_ID: "com.nuance.chat"
         XCODE_PROJECT: "Parla.xcodeproj"
         XCODE_SCHEME: "Parla"
         APP_STORE_APPLE_ID: 6849791026
