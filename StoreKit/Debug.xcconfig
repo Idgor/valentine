@@ -1,6 +1,0 @@
-// Background audio for voice calls. A Local.*.plist that replaces this file needs the same UIBackgroundModes.
-INFOPLIST_FILE = StoreKit/Info.plist
-// Notifications: the App ID needs the Push Notifications capability.
-CODE_SIGN_ENTITLEMENTS = StoreKit/Parla.entitlements
-APS_ENVIRONMENT = development
-#include? "Local.Stage.xcconfig"
