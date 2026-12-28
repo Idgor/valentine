@@ -58,7 +58,7 @@ workflows:
           xcode-project build-ipa \
             --project "$CM_BUILD_DIR/$XCODE_PROJECT" \
             --scheme "$XCODE_SCHEME" \
-            --archive-flags="-skipPackagePluginValidation DEVELOPMENT_TEAM=G9QXWQDZAX"
+            --archive-flags="-skipPackagePluginValidation"
 
     artifacts:
       - build/ios/ipa/*.ipa
